@@ -11,7 +11,7 @@ baseurl: ""
 lang: en
 locale: en_US
 
-email: iakimlabs@gmail.com
+email: developer@iakimlabs.com
 github_username: iakimlabs
 
 # Shown in social previews (jekyll-seo-tag)

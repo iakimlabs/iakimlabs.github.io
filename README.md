@@ -41,7 +41,7 @@ More games and apps are on the way.
 ## Get in touch
 
 Have an idea or a question?
-Write to **[iakimlabs@gmail.com](mailto:iakimlabs@gmail.com)** or use the [contact form](https://iakimlabs.com/contact/).
+Write to **[developer@iakimlabs.com](mailto:developer@iakimlabs.com)** or use the [contact form](https://iakimlabs.com/contact/).
 
 ---
 

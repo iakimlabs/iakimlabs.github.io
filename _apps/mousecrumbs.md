@@ -21,7 +21,7 @@ version: "1.3.1"
 updated: 2026-10-11
 languages: ["21 languages"]
 price: Free, no ads or purchases
-support_email: iakimlabs+mc@gmail.com
+support_email: developer@iakimlabs.com
 privacy:
   updated: 2026-10-09        # effective date of the policy text in apps/mousecrumbs/privacy.md
 

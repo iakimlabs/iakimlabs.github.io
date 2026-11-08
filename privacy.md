@@ -56,4 +56,4 @@ never leaves your device.
 
 ### Contact
 
-Questions about privacy? Email us at [iakimlabs@gmail.com](mailto:iakimlabs@gmail.com).
+Questions about privacy? Email us at [developer@iakimlabs.com](mailto:developer@iakimlabs.com).

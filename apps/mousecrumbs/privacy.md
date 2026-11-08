@@ -6,7 +6,7 @@ permalink: /apps/mousecrumbs/privacy/
 **Developer:** IakimLabs  
 **App:** Mouse Crumbs (also available under localized names, including Мышкины крошки)  
 **Android package:** `com.iakimlabs.mouse_crumbs`  
-**Privacy contact:** [iakimlabs+mc@gmail.com](mailto:iakimlabs+mc@gmail.com)
+**Privacy contact:** [developer@iakimlabs.com](mailto:developer@iakimlabs.com)
 
 ## Information handled by the app
 
@@ -36,4 +36,4 @@ Google Play and Android may independently process information under their own pr
 
 ## Changes and contact
 
-We will update this page and its effective date if our privacy practices change. For privacy questions or deletion requests concerning support messages, contact IakimLabs at iakimlabs+mc@gmail.com.
+We will update this page and its effective date if our privacy practices change. For privacy questions or deletion requests concerning support messages, contact IakimLabs at developer@iakimlabs.com.
