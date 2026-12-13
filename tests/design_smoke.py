@@ -108,12 +108,12 @@ try:
                     btn.click()
                     assert btn.get_attribute('aria-pressed') == 'true'
                     assert page.locator('[data-app-grid] [data-app-card]:visible').count() == count, group
-                page.locator('[data-search]').fill('SelfTape')
+                page.get_by_role('searchbox', name='Search projects').fill('SelfTape')
                 assert page.locator('[data-app-grid] [data-app-card]:visible').count() == 1
-                page.locator('[data-search]').fill('nonexistent-project')
+                page.get_by_role('searchbox', name='Search projects').fill('nonexistent-project')
                 assert page.locator('[data-app-grid] [data-app-card]:visible').count() == 0
                 assert page.locator('[data-empty]').is_visible()
-                page.locator('[data-search]').fill('')
+                page.get_by_role('searchbox', name='Search projects').fill('')
                 assert page.locator('[data-app-grid] [data-app-card]:visible').count() == 10
                 assert not errors, errors
                 print(f'PASS {width}px {theme}: navigation, focus, theme persistence, routes, reflow, screenshot')
