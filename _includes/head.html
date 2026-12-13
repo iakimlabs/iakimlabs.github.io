@@ -19,7 +19,14 @@
 {% assign brand_logo = brand_root | append: '/logo-512.png' %}
 {% assign brand_og = brand_root | append: '/og.png' %}
 {% capture seo_markup %}{% seo %}{% endcapture %}
-{{ seo_markup | replace: '/assets/img/logo-512.png', brand_logo | replace: '/assets/img/og.png', brand_og }}
+{% assign seo_markup = seo_markup | replace: '/assets/img/logo-512.png', brand_logo | replace: '/assets/img/og.png', brand_og %}
+{{ seo_markup }}
+{% unless seo_markup contains 'property="og:image"' %}
+<meta property="og:image" content="{{ brand_og | absolute_url }}">
+{% endunless %}
+{% unless seo_markup contains 'name="twitter:image"' %}
+<meta name="twitter:image" content="{{ brand_og | absolute_url }}">
+{% endunless %}
 <link rel="icon" href="{{ '/assets/img/favicon.svg' | relative_url }}" type="image/svg+xml">
 <link rel="apple-touch-icon" href="{{ brand_logo | relative_url }}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
