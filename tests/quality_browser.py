@@ -56,6 +56,7 @@ try:
             lcp = a['largest-contentful-paint']['numericValue']
             cls = a['cumulative-layout-shift']['numericValue']
             print(f'LIGHTHOUSE {mode}: score={report["categories"]["performance"]["score"]}; LCP={lcp:.0f}ms; CLS={cls:.3f}; TBT={a["total-blocking-time"]["numericValue"]:.0f}ms', flush=True)
+            print('LIGHTHOUSE diagnostics:', json.dumps({k: a[k].get('details', a[k].get('displayValue')) for k in ('lcp-breakdown-insight','render-blocking-insight','font-display-insight','network-dependency-tree-insight') if k in a})[:12000], flush=True)
             if lcp > 2500 or cls > .1: errors.append(f'{mode} Lighthouse target missed: LCP={lcp:.0f}ms CLS={cls:.3f}')
     if errors: raise AssertionError('\n'.join(errors))
     print('PASS automated accessibility and performance targets', flush=True)

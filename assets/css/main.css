@@ -667,3 +667,6 @@ font[style] { background: none !important; box-shadow: none !important; }
 .status--closed-testing, .status--testflight, .status--in-development, .status--web { background: var(--surface-2); }
 .search input { border-color: var(--line-strong); }
 .prose a { text-decoration: underline; text-underline-offset: .15em; }
+
+/* Keep icon geometry stable while the optional icon font loads. */
+.bi { display: inline-block; min-width: 1em; }

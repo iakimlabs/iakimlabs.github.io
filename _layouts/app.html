@@ -54,7 +54,7 @@ layout: default
       <!-- Screenshots -->
       {% if app.screenshots and app.screenshots.size > 0 %}
       <div class="shots" data-shots>
-        <div class="shots__track" tabindex="0" aria-label="Screenshots">
+        <div class="shots__track" role="region" tabindex="0" aria-label="Screenshots">
           {% for s in app.screenshots %}
           <figure class="shot"><img src="{{ s | relative_url }}" alt="{{ app.title }} screenshot {{ forloop.index }}" loading="lazy"></figure>
           {% endfor %}
