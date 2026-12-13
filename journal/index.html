@@ -1,0 +1,18 @@
+---
+layout: default
+title: Journal
+description: Notes from iakimlabs on studio news, releases, development and engineering.
+permalink: /journal/
+nav_section: journal
+---
+<section class="page-hero studio-direction-hero"><div class="container"><p class="studio-kicker">Journal</p><h1 class="page-title">From the studio.</h1><p class="lead page-lead">A place for release notes, development stories and engineering insights from iakimlabs.</p></div></section>
+<section class="section pt-0" aria-labelledby="journal-title"><div class="container">
+  <h2 id="journal-title" class="section-title">Latest entries</h2>
+  <ul class="tag-list mb-4" aria-label="Journal topics">{% for category in site.data.journal.categories %}<li>{{ category | escape }}</li>{% endfor %}</ul>
+  {% if site.posts.size > 0 %}
+  <div class="studio-grid">{% for post in site.posts %}<article class="studio-panel journal-entry"><p class="studio-kicker">{{ post.categories | first | default: 'Studio News' | escape }}</p><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%b %d, %Y' }}</time><h3><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></h3><p>{{ post.description | default: post.excerpt | strip_html | truncate: 180 | escape }}</p></article>{% endfor %}</div>
+  {% else %}
+  <div class="studio-panel journal-empty"><h3>No entries yet.</h3><p class="mb-0 text-body-secondary">Studio updates will appear here when there is something ready to share.</p></div>
+  {% endif %}
+</div></section>
+<section class="section pt-0"><div class="container"><a href="{{ '/products/' | relative_url }}" class="link-arrow">Explore current projects <i class="bi bi-arrow-right" aria-hidden="true"></i></a></div></section>

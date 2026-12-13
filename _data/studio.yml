@@ -13,27 +13,24 @@ about_short: >-
   playful experiences and reliable digital systems.
 
 about_long: |
-  iakimlabs started as a side project of a web developer who wanted to ship
-  things people carry in their pocket. Years of building business web
-  applications taught us to care about reliability, clean architecture and
-  details nobody notices until they are missing — now we bring that to mobile and desktop.
+  iakimlabs brings together practical software, playful experiences and engineering.
+  Our projects start with a problem, an idea or a question worth exploring.
 
-  We keep projects small and focused: casual games you can enjoy in a few
-  minutes and practical apps that do one job well. We aim to test on real devices and improve products through feedback.
+  We value clear interfaces, thoughtful details and systems that are easier to understand and maintain.
+  We aim to make focused products, test them carefully and learn from feedback.
 
-  We build for phones and tablets, Windows desktops and Steam — and we like
-  products that feel at home on each platform.
+  Our four directions give us room to work across different platforms and disciplines without losing sight of what a product is for.
 
 values:
   - icon: bi-phone
-    title: Built for real devices
-    text: We design for different screens, devices and OS versions from day one — Mobile first, with Windows and Steam alongside.
+    title: Designed for real use
+    text: We aim for interfaces that work well on the devices and platforms a product is designed for.
   - icon: bi-feather
     title: Small and polished
     text: Fewer features, done properly. Fast to load, easy to understand, pleasant to use.
   - icon: bi-shield-check
     title: Respect for users
-    text: Clear privacy policies, no dark patterns, and only the data an app really needs.
+    text: We aim for clear privacy information, transparent choices and minimal data collection.
   - icon: bi-chat-heart
     title: Listening to feedback
     text: We welcome feedback from testers and users to guide improvements.

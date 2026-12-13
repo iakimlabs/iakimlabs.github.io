@@ -1,5 +1,6 @@
 """Feature branch smoke tests; no deployment or artifact uploads."""
 from pathlib import Path
+from urllib.parse import urlparse, parse_qs
 import shutil
 import yaml
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
@@ -23,7 +24,7 @@ routes = ['/', '/apps/', '/apps/mousecrumbs/', '/apps/mousecrumbs/privacy/',
           '/web/', '/web/ifs/', '/about/', '/contact/', '/privacy/', '/404.html',
           '/robots.txt', '/sitemap.xml', '/products/', '/games/', '/engineering/', '/labs/',
           '/apps/selftape/', '/apps/sysutils/', '/apps/flutternoise/', '/apps/catchroute/',
-          '/apps/marbleshift/', '/web/artemisingest/']
+          '/apps/marbleshift/', '/web/artemisingest/', '/journal/']
 for route in routes:
     path = root / route.lstrip('/')
     if route.endswith('/'):
@@ -95,7 +96,7 @@ try:
                 page.reload(wait_until='load')
                 assert page.locator('html').get_attribute('data-bs-theme') == other
                 page.screenshot(path=f'{temp}/home-{width}-{other}.png', full_page=True)
-                for route in ('/apps/', '/games/', '/engineering/', '/labs/', '/apps/mousecrumbs/', '/web/ifs/', '/contact/', '/apps/mousecrumbs/privacy/', '/apps/selftape/'):
+                for route in ('/apps/', '/games/', '/engineering/', '/labs/', '/apps/mousecrumbs/', '/web/ifs/', '/contact/', '/apps/mousecrumbs/privacy/', '/apps/selftape/', '/about/', '/journal/'):
                     assert page.goto(base+route, wait_until='load').ok, route
                     assert page.locator('h1').count() == 1, route
                     assert_reflow(page, route, width)
@@ -115,6 +116,23 @@ try:
                 assert page.locator('[data-empty]').is_visible()
                 page.get_by_role('searchbox', name='Search projects').fill('')
                 assert page.locator('[data-app-grid] [data-app-card]:visible').count() == 10
+                assert page.goto(base + '/journal/', wait_until='load').ok
+                assert page.locator('.journal-empty').is_visible()
+                assert page.locator('nav[aria-label="Main navigation"] a[href="/journal/"]').count() == 1
+                assert page.goto(base + '/contact/?subject=Tester%20for%20Mouse%20Crumbs', wait_until='load').ok
+                assert page.locator('#cf-subject').input_value() == 'Tester for Mouse Crumbs'
+                assert page.locator('#cf-topic').input_value() == 'Become a tester'
+                assert page.locator('[data-mail-ready]').is_hidden()
+                assert page.locator('[data-mail-form]').evaluate('(form) => form.checkValidity()') is False
+                page.locator('#cf-name').fill('Synthetic tester')
+                page.locator('#cf-msg').fill('Test & café?')
+                page.locator('button[type="submit"]').click()
+                assert page.locator('[data-mail-ready]').is_visible()
+                draft = urlparse(page.locator('[data-mail-draft]').get_attribute('href'))
+                params = parse_qs(draft.query)
+                assert draft.scheme == 'mailto' and draft.path == 'developer@iakimlabs.com'
+                assert params['subject'] == ['[Become a tester] Tester for Mouse Crumbs']
+                assert params['body'] == ['Test & café?\n\n— Synthetic tester']
                 assert not errors, errors
                 print(f'PASS {width}px {theme}: navigation, focus, theme persistence, routes, reflow, screenshot')
                 ctx.close()

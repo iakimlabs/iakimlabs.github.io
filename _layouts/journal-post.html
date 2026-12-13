@@ -1,0 +1,5 @@
+---
+layout: default
+---
+<section class="page-hero"><div class="container"><nav aria-label="Breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="{{ '/journal/' | relative_url }}">Journal</a></li><li class="breadcrumb-item active" aria-current="page">{{ page.title | escape }}</li></ol></nav><p class="studio-kicker">{{ page.categories | first | default: 'Studio News' | escape }}</p><h1 class="page-title">{{ page.title | escape }}</h1><p class="text-body-secondary"><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%B %d, %Y' }}</time></p>{% if page.description %}<p class="lead page-lead">{{ page.description | escape }}</p>{% endif %}</div></section>
+<section class="section pt-0"><div class="container"><article class="prose">{{ content }}</article><a class="link-arrow mt-4" href="{{ '/journal/' | relative_url }}">Back to journal <i class="bi bi-arrow-right" aria-hidden="true"></i></a></div></section>

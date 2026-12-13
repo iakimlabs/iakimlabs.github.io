@@ -137,22 +137,31 @@
   });
 
   /* ── Contact form → opens the visitor's email app ──────── */
+  function cleanSubject(value) { return String(value || '').replace(/[\r\n]+/g, ' ').trim(); }
+  function draftUrl(address, topic, subject, message, name) {
+    var line = '[' + cleanSubject(topic) + '] ' + (cleanSubject(subject) || cleanSubject(topic));
+    var body = message + '\n\n— ' + name;
+    return 'mailto:' + address + '?subject=' + encodeURIComponent(line) + '&body=' + encodeURIComponent(body);
+  }
   var form = $('[data-mail-form]');
   if (form) {
-    var params = new URLSearchParams(location.search);
-    var subj = params.get('subject');
+    var fields = form.elements;
+    var subjectField = fields.namedItem('subject'), topicField = fields.namedItem('topic');
+    var subj = new URLSearchParams(location.search).get('subject');
     if (subj) {
-      form.subject.value = subj;
-      var topic = /tester/i.test(subj) ? 'Become a tester' : null;
-      if (topic) form.topic.value = topic;
+      subjectField.value = cleanSubject(subj).slice(0, 180);
+      if (/tester/i.test(subj)) topicField.value = 'Become a tester';
+      else if (/support/i.test(subj)) topicField.value = 'App support';
     }
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       if (!form.reportValidity()) return;
-      var subject = '[' + form.topic.value + '] ' + (form.subject.value || form.topic.value);
-      var body = form.message.value + '\n\n— ' + form.name.value;
-      location.href = 'mailto:' + form.getAttribute('data-mail-to') +
-        '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+      var uri = draftUrl(form.getAttribute('data-mail-to'), topicField.value, subjectField.value,
+        fields.namedItem('message').value, fields.namedItem('name').value);
+      var ready = $('[data-mail-ready]', form), draft = $('[data-mail-draft]', form);
+      draft.setAttribute('href', uri);
+      ready.hidden = false;
+      location.href = uri;
     });
   }
 })();

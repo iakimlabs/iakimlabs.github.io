@@ -653,3 +653,12 @@ font[style] { background: none !important; box-shadow: none !important; }
 .navbar-nav .nav-link { padding-inline: .65rem !important; }
 @media (max-width:1199.98px) { .navbar-collapse { order: 10; width:100%; } .navbar-nav { padding: .75rem 0 1rem; gap: .15rem; } .navbar-nav .nav-link { padding: .7rem 1rem !important; } }
 @media (max-width:767.98px) { .studio-preview-grid { grid-template-columns: minmax(0,1fr); } }
+
+/* A08 — studio, journal, contact */
+.studio-story-grid { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: var(--space-block); align-items: start; }
+.studio-story-grid .prose { max-width: 46rem; }
+.journal-entry time { display: block; color: var(--bs-secondary-color); font-size: .9rem; margin-bottom: .75rem; }
+.journal-entry h3, .journal-empty h3 { font-size: 1.35rem; }
+.contact-cards { min-width: 0; }
+.contact-card > span:last-child { min-width: 0; overflow-wrap: anywhere; }
+@media (max-width: 767.98px) { .studio-story-grid { grid-template-columns: minmax(0,1fr); } }
