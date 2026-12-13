@@ -9,7 +9,7 @@ Approved A03 palette and A04 scope. Existing templates and route contracts retai
 - Chromium smoke at 320, 390 and 1440 CSS px in both themes; keyboard focus, mobile navigation, theme persistence, reduced motion, selected token contrast and screenshot generation. No artifact uploads; logs only.
 - Review actual visual appearance before final approval; automated smoke is not full WCAG compliance. Broader accessibility, translations, cross-browser and performance remain A09.
 
-Status: implementation prepared; mandatory verification pending. Do not start A06 before A05 gate passes.
+Status: PASS — A05 automated gate completed at 2cc9ad3. Full manual visual and accessibility review remains A09/A10.
 
 ## Configurable palettes (owner-approved A05 extension)
 
@@ -18,4 +18,7 @@ Edit only `active_palette` in `_data/theme.yml`, then commit and build. Availabl
 ### Reflow correction
 CI at bba9bdc passed Jekyll, JS syntax, all 336 contrast pairs and Chrome startup. Browser failed at 320px homepage horizontal reflow. Corrected oversized Bootstrap row gutters relative to container padding, header sizing and narrow flex/text wrapping. Added overflow diagnostic (viewport and offending elements), retaining the same assertion. Browser revalidation required.
 
-CI at 97538d7 passed initial 320px homepage reflow, focus and menu checks; stopped on theme switching. Root cause: a single-element selector was mistakenly used before `.forEach`, aborting main.js. Restored the multi-element selector; added early uncaught JS error assertion. Full gate still pending.
+CI at 97538d7 passed initial 320px homepage reflow, focus and menu checks; stopped on theme switching. Root cause: a single-element selector was mistakenly used before `.forEach`, aborting main.js. Restored the multi-element selector; added early uncaught JS error assertion. Final gate passed; see evidence below.
+
+### Final gate
+CI https://github.com/iakimlabs/iakimlabs.github.io/actions/runs/49075082941 (commit 2cc9ad3ca40ba688eee1dc1b2e0d200ea7c1987d): success. Production Jekyll build, JS syntax, all four palette builds, 336 contrast pairs and all 24 browser configurations passed. Each configuration tested navigation, keyboard focus, persistent theme, existing routes, reflow and screenshot generation. Screenshots were temporary and not visually inspected. No production changes.
