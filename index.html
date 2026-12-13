@@ -47,7 +47,7 @@ description: An independent digital studio building thoughtful software, playful
 </section>
 <section id="selected-work" class="section section--alt" aria-labelledby="work-title">
   <div class="container">
-    <div class="section-head"><div><p class="studio-kicker">Made at iakimlabs</p><h2 id="work-title" class="section-title">Selected work.</h2></div><a class="link-arrow" href="{{ '/apps/' | relative_url }}">Discover apps &amp; games <i class="bi bi-arrow-right" aria-hidden="true"></i></a></div>
+    <div class="section-head"><div><p class="studio-kicker">Made at iakimlabs</p><h2 id="work-title" class="section-title">Selected work.</h2></div><a class="link-arrow" href="{{ '/products/' | relative_url }}">All projects <i class="bi bi-arrow-right" aria-hidden="true"></i></a></div>
     <div class="studio-work-grid">
       {% assign featured_apps = site.apps | where: 'featured', true | sort: 'order' %}
       {% for app in featured_apps limit: 2 %}

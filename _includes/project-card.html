@@ -1,10 +1,7 @@
-{% assign p = include.project %}
-<article class="app-card project-card" style="--app-accent: {{ p.accent | default: '#2f7bd9' }}">
-  <div class="project-card__cover"><img src="{{ p.cover | relative_url }}" alt="" loading="lazy"><span class="status status--web project-card__badge"><i class="bi bi-globe2"></i>Web</span></div>
-  <h3 class="app-card__title"><a class="stretched-link notranslate" translate="no" href="{{ p.url | relative_url }}">{{ p.title }}</a></h3>
-  <p class="app-card__tagline">{{ p.summary | default: p.tagline }}</p>
-  <div class="app-card__meta">
-    <span><i class="bi bi-window-stack"></i>{{ p.type | default: 'Web application' }}</span>
-    <span class="ms-auto app-card__arrow"><i class="bi bi-arrow-up-right"></i></span>
-  </div>
+{% assign project = include.project %}
+<article class="app-card studio-project-card" data-app-card data-type="engineering" data-status="{{ project.studio_stage }}" data-platforms="" data-search="{{ project.title | downcase | escape }} {{ project.tagline | downcase | escape }} engineering">
+  <div class="app-card__top"><span class="studio-category-icon" aria-hidden="true"><i class="bi bi-braces"></i></span>{% if project.case_study %}<span class="status status--web">Case study</span>{% else %}{% include studio-stage.html stage=project.studio_stage %}{% endif %}</div>
+  <h3 class="app-card__title"><a class="stretched-link notranslate" translate="no" href="{{ project.url | relative_url }}">{{ project.title | escape }}</a></h3>
+  <p class="app-card__tagline">{{ project.summary | default: project.tagline | escape }}</p>
+  <div class="app-card__meta"><span>{{ project.type | default: 'Engineering' | escape }}</span><span class="ms-auto app-card__arrow" aria-hidden="true"><i class="bi bi-arrow-up-right"></i></span></div>
 </article>

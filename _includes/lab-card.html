@@ -1,0 +1,7 @@
+{% assign lab = include.lab %}
+<article class="app-card studio-lab-card" data-app-card data-type="labs" data-status="{{ lab.stage }}" data-platforms="" data-search="{{ lab.title | downcase | escape }} {{ lab.summary | downcase | escape }} {{ lab.category | downcase | escape }}">
+  <div class="app-card__top"><span class="studio-category-icon" aria-hidden="true"><i class="bi bi-bezier2"></i></span>{% include studio-stage.html stage=lab.stage label=lab.status_label %}</div>
+  <h3 class="app-card__title"><a class="stretched-link" href="{{ '/labs/' | relative_url }}#{{ lab.id }}">{{ lab.title | escape }}</a></h3>
+  <p class="app-card__tagline">{{ lab.summary | escape }}</p>
+  <div class="app-card__meta"><span>{{ lab.category | escape }}</span><span class="ms-auto app-card__arrow" aria-hidden="true"><i class="bi bi-arrow-up-right"></i></span></div>
+</article>

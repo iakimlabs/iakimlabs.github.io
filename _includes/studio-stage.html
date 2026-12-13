@@ -1,0 +1,2 @@
+{% assign stage = site.data.studio_stages[include.stage] %}
+{% if stage %}<span class="status status--{{ stage.style }}"><i class="bi {{ stage.icon }}" aria-hidden="true"></i>{{ include.label | default: stage.label | escape }}</span>{% endif %}

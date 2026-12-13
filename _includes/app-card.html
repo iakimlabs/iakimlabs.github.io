@@ -1,21 +1,21 @@
 {% assign app = include.app %}
-{% capture all_status %}{{ app.status }} {{ app.android_status }} {{ app.ios_status }} {{ app.windows_status }} {{ app.steam_status }}{% endcapture %}
+{% capture all_status %}{{ app.status }} {{ app.android_status }} {{ app.ios_status }} {{ app.windows_status }} {{ app.steam_status }} {{ app.studio_stage }}{% endcapture %}
 {% capture plat_list %}{% if app.platforms %}{{ app.platforms | join: ' ' | downcase }}{% else %}android{% endif %}{% endcapture %}
 <article class="app-card" style="--app-accent: {{ app.accent | default: '#3ddc84' }}"
   data-app-card data-type="{{ app.type }}" data-status="{{ all_status | strip }}" data-platforms="{{ plat_list }}"
-  data-search="{{ app.title | downcase }} {{ app.tagline | downcase }} {{ app.genre | downcase }} {{ app.type }}">
+  data-search="{{ app.title | downcase | escape }} {{ app.tagline | downcase | escape }} {{ app.genre | downcase | escape }} {{ app.type }}">
   <div class="app-card__glow" aria-hidden="true"></div>
   <div class="app-card__top">
-    <img class="app-icon" src="{{ app.icon | relative_url }}" alt="" width="72" height="72" loading="lazy">
+    {% if app.icon %}<img class="app-icon" src="{{ app.icon | relative_url }}" alt="" width="72" height="72" loading="lazy">{% else %}<span class="studio-category-icon" aria-hidden="true"><i class="bi {% if app.type == 'game' %}bi-controller{% else %}bi-grid-1x2{% endif %}"></i></span>{% endif %}
     {% assign card_pl = app.platforms | first | default: 'Android' %}
-    {% include status-badge.html status=app.status platform=card_pl %}
+    {% if app.preview %}{% include studio-stage.html stage=app.studio_stage %}{% else %}{% include status-badge.html status=app.status platform=card_pl %}{% endif %}
   </div>
-  <h3 class="app-card__title"><a class="stretched-link notranslate" translate="no" href="{{ app.url | relative_url }}">{{ app.title }}</a></h3>
-  <p class="app-card__tagline">{{ app.tagline }}</p>
+  <h3 class="app-card__title"><a class="stretched-link notranslate" translate="no" href="{{ app.url | relative_url }}">{{ app.title | escape }}</a></h3>
+  <p class="app-card__tagline">{{ app.tagline | escape }}</p>
   <div class="app-card__meta">
     <span><i class="bi {% if app.type == 'game' %}bi-controller{% else %}bi-grid-1x2{% endif %}"></i>{% if app.type == 'game' %}Game{% else %}App{% endif %}</span>
     {% if app.genre %}<span>{{ app.genre }}</span>{% endif %}
-    {% if app.platforms and app.platforms.size > 1 %}<span class="app-card__platforms" title="{{ app.platforms | join: ', ' }}">{% if app.platforms contains 'Android' %}<i class="bi bi-android2"></i>{% endif %}{% if app.platforms contains 'iOS' %}<i class="bi bi-apple"></i>{% endif %}{% if app.platforms contains 'Windows' %}<i class="bi bi-windows"></i>{% endif %}{% if app.platforms contains 'Steam' %}<i class="bi bi-steam"></i>{% endif %}</span>{% endif %}
+    {% if app.preview and app.platforms %}<span>Target: {{ app.platforms | join: ', ' }}</span>{% elsif app.platforms and app.platforms.size > 1 %}<span class="app-card__platforms" title="{{ app.platforms | join: ', ' }}">{% if app.platforms contains 'Android' %}<i class="bi bi-android2"></i>{% endif %}{% if app.platforms contains 'iOS' %}<i class="bi bi-apple"></i>{% endif %}{% if app.platforms contains 'Windows' %}<i class="bi bi-windows"></i>{% endif %}{% if app.platforms contains 'Steam' %}<i class="bi bi-steam"></i>{% endif %}</span>{% endif %}
     <span class="ms-auto app-card__arrow"><i class="bi bi-arrow-up-right"></i></span>
   </div>
 </article>

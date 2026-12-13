@@ -1,63 +1,13 @@
 ---
 layout: default
-title: Apps & Games
-description: All games and apps by iakimlabs for mobile, Windows and Steam — released, in testing and in development.
+title: Apps
+description: "Thoughtful applications and focused tools by iakimlabs."
 permalink: /apps/
+nav_section: apps
 ---
-{% assign apps_sorted = site.apps | sort: 'order' %}
-{% assign games = apps_sorted | where: 'type', 'game' %}
-{% assign tools = apps_sorted | where: 'type', 'app' %}
-{% assign testing_count = 0 %}{% assign android_count = 0 %}{% assign ios_count = 0 %}{% assign windows_count = 0 %}{% assign steam_count = 0 %}
-{% for a in apps_sorted %}
-  {% if a.status == 'closed-testing' or a.android_status == 'closed-testing' or a.ios_status == 'testflight' %}{% assign testing_count = testing_count | plus: 1 %}{% endif %}
-  {% if a.platforms %}
-    {% if a.platforms contains 'Android' %}{% assign android_count = android_count | plus: 1 %}{% endif %}
-    {% if a.platforms contains 'iOS' %}{% assign ios_count = ios_count | plus: 1 %}{% endif %}
-    {% if a.platforms contains 'Windows' %}{% assign windows_count = windows_count | plus: 1 %}{% endif %}
-    {% if a.platforms contains 'Steam' %}{% assign steam_count = steam_count | plus: 1 %}{% endif %}
-  {% else %}{% assign android_count = android_count | plus: 1 %}{% endif %}
-{% endfor %}
-{% assign multi_platform = false %}
-{% if ios_count > 0 or windows_count > 0 or steam_count > 0 %}{% assign multi_platform = true %}{% endif %}
-
-<section class="page-hero">
-  <div class="container">
-    <p class="eyebrow">Catalog</p>
-    <h1 class="page-title">Apps &amp; Games</h1>
-    <p class="lead page-lead">Everything we've released or are working on — tap a card for details, screenshots and download links.</p>
-  </div>
-</section>
-
-<section class="section pt-0">
-  <div class="container">
-    <div class="catalog-bar" data-catalog>
-      <div class="filters" role="group" aria-label="Filter">
-        <button class="filter active" type="button" data-filter="all">All <span>{{ apps_sorted.size }}</span></button>
-        <button class="filter" type="button" data-filter="game"><i class="bi bi-controller"></i>Games <span>{{ games.size }}</span></button>
-        <button class="filter" type="button" data-filter="app"><i class="bi bi-grid-1x2"></i>Apps <span>{{ tools.size }}</span></button>
-        <button class="filter" type="button" data-filter="testing"><i class="bi bi-bug"></i>In testing <span>{{ testing_count }}</span></button>
-        {% if multi_platform %}
-        {% if android_count > 0 %}<button class="filter" type="button" data-filter="android"><i class="bi bi-android2"></i>Android <span>{{ android_count }}</span></button>{% endif %}
-        {% if ios_count > 0 %}<button class="filter" type="button" data-filter="ios"><i class="bi bi-apple"></i>iOS <span>{{ ios_count }}</span></button>{% endif %}
-        {% if windows_count > 0 %}<button class="filter" type="button" data-filter="windows"><i class="bi bi-windows"></i>Windows <span>{{ windows_count }}</span></button>{% endif %}
-        {% if steam_count > 0 %}<button class="filter" type="button" data-filter="steam"><i class="bi bi-steam"></i>Steam <span>{{ steam_count }}</span></button>{% endif %}
-        {% endif %}
-      </div>
-      <label class="search">
-        <i class="bi bi-search"></i>
-        <input type="search" placeholder="Search apps…" aria-label="Search apps" data-search>
-      </label>
-    </div>
-
-    <div class="app-grid" data-app-grid>
-      {% for a in apps_sorted %}{% include app-card.html app=a %}{% endfor %}
-    </div>
-
-    <div class="empty-state d-none" data-empty>
-      <i class="bi bi-search"></i>
-      <p class="mb-0">Nothing found. Try another filter or search term.</p>
-    </div>
-  </div>
-</section>
-
-{% include cta.html title="Have a game or app in mind?" text="We build for mobile, Windows and Steam. Tell us about your idea." %}
+<section class="page-hero studio-direction-hero"><div class="container"><p class="studio-kicker">Studio / Apps</p><h1 class="page-title">Apps</h1><p class="lead page-lead">Useful tools for everyday life, creative work and technical workflows. Explore our application projects.</p><a class="link-arrow" href="{{ '/products/' | relative_url }}">All projects and games <i class="bi bi-arrow-right" aria-hidden="true"></i></a></div></section>
+<section class="section pt-0" aria-labelledby="apps-work"><div class="container"><h2 id="apps-work" class="section-title">Our apps.</h2>
+{% assign items = site.apps | where: 'type', 'app' | sort: 'order' %}
+<div class="app-grid">{% for item in items %}{% include app-card.html app=item %}{% endfor %}</div>
+</div></section>
+<section class="section pt-0"><div class="container"><div class="studio-contact"><div><h2 class="section-title-sm">Have something in mind?</h2><p class="mb-0">Get in touch about our work or a possible collaboration.</p></div><a class="btn btn-brand" href="{{ '/contact/' | relative_url }}">Contact us</a></div></div></section>

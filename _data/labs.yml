@@ -1,0 +1,14 @@
+- id: timmy-tested
+  title: Timmy Tested
+  summary: A creative entertainment project featuring a real toy poodle and his digital alter ego in humorous reviews and short-form adventures.
+  stage: research
+  status_label: Pre-production
+  category: Creative media
+  order: 1
+- id: iakimlabs-skills
+  title: iakimlabs-skills
+  summary: A developing library of reusable instructions and workflows for software engineering, quality checks and creative production.
+  stage: in-development
+  status_label: In development
+  category: Developer tools
+  order: 2

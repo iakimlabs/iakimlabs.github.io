@@ -95,6 +95,7 @@
   if (catalog) {
     var cards = $$('[data-app-grid] [data-app-card]');
     var empty = $('[data-empty]');
+    var resultCount = $('[data-result-count]');
     var input = $('[data-search]', catalog);
     var filter = 'all';
 
@@ -104,19 +105,21 @@
       cards.forEach(function (c) {
         var has = function (attr, word) { return (' ' + (c.dataset[attr] || '') + ' ').indexOf(' ' + word + ' ') !== -1; };
         var okFilter = filter === 'all' || c.dataset.type === filter || has('platforms', filter) ||
-          (filter === 'testing' && (has('status', 'closed-testing') || has('status', 'testflight')));
+          (filter === 'testing' && (has('status', 'closed-testing') || has('status', 'testflight') || has('status', 'beta')));
         var okSearch = !q || c.dataset.search.indexOf(q) !== -1;
         var show = okFilter && okSearch;
         c.hidden = !show;
         if (show) shown++;
       });
       if (empty) empty.classList.toggle('d-none', shown > 0);
+      if (resultCount) resultCount.textContent = shown + (shown === 1 ? ' project' : ' projects');
     };
 
     $$('[data-filter]', catalog).forEach(function (btn) {
       btn.addEventListener('click', function () {
-        $$('[data-filter]', catalog).forEach(function (b) { b.classList.remove('active'); });
+        $$('[data-filter]', catalog).forEach(function (b) { b.classList.remove('active'); b.setAttribute('aria-pressed', 'false'); });
         btn.classList.add('active');
+        btn.setAttribute('aria-pressed', 'true');
         filter = btn.getAttribute('data-filter');
         apply();
       });

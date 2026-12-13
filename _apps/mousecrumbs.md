@@ -5,6 +5,7 @@ tagline: A gentle offline game where you feed a little mouse, ring a bell and wa
 type: game                      # game | app
 genre: Casual
 status: closed-testing          # live | closed-testing | in-development | coming-soon
+studio_stage: beta
 order: 1
 featured: true
 accent: "#d9962f"
@@ -17,8 +18,8 @@ package: com.iakimlabs.mouse_crumbs
 icon: /assets/apps/mousecrumbs/icon.png
 platforms: [Android]
 min_android: "7.0"
-version: "1.3.1"
-updated: 2026-10-11
+version: "1.3.2"
+version_label: Google Play test version
 languages: ["21 languages"]
 price: Free, no ads or purchases
 support_email: developer@iakimlabs.com

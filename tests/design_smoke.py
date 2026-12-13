@@ -21,7 +21,9 @@ assert f"/assets/img/brand/{config['active_palette']}/og.png" in home
 assert f"/assets/img/brand/{config['active_palette']}/logo-512.png" in home
 routes = ['/', '/apps/', '/apps/mousecrumbs/', '/apps/mousecrumbs/privacy/',
           '/web/', '/web/ifs/', '/about/', '/contact/', '/privacy/', '/404.html',
-          '/robots.txt', '/sitemap.xml']
+          '/robots.txt', '/sitemap.xml', '/products/', '/games/', '/engineering/', '/labs/',
+          '/apps/selftape/', '/apps/sysutils/', '/apps/flutternoise/', '/apps/catchroute/',
+          '/apps/marbleshift/', '/web/artemisingest/']
 for route in routes:
     path = root / route.lstrip('/')
     if route.endswith('/'):
@@ -81,7 +83,7 @@ try:
                 page.keyboard.press('Tab')
                 assert page.locator('.skip-link').evaluate('(el) => el === document.activeElement')
                 assert page.locator('.skip-link').evaluate("(el) => getComputedStyle(el).outlineStyle !== 'none'")
-                if width < 992:
+                if width < 1200:
                     page.locator('.navbar-toggler').click()
                     page.locator('#mainNav').wait_for(state='visible')
                     assert page.locator('.navbar-toggler').get_attribute('aria-expanded') == 'true'
@@ -93,10 +95,26 @@ try:
                 page.reload(wait_until='load')
                 assert page.locator('html').get_attribute('data-bs-theme') == other
                 page.screenshot(path=f'{temp}/home-{width}-{other}.png', full_page=True)
-                for route in ('/apps/', '/apps/mousecrumbs/', '/web/ifs/', '/contact/', '/apps/mousecrumbs/privacy/'):
+                for route in ('/apps/', '/games/', '/engineering/', '/labs/', '/apps/mousecrumbs/', '/web/ifs/', '/contact/', '/apps/mousecrumbs/privacy/', '/apps/selftape/'):
                     assert page.goto(base+route, wait_until='load').ok, route
                     assert page.locator('h1').count() == 1, route
                     assert_reflow(page, route, width)
+                assert page.goto(base + '/products/', wait_until='load').ok
+                assert_reflow(page, '/products/', width)
+                cards = page.locator('[data-app-grid] [data-app-card]')
+                assert cards.count() == 10
+                for group, count in [('game',2), ('app',4), ('engineering',2), ('labs',2), ('testing',2), ('all',10)]:
+                    btn = page.locator(f'[data-filter="{group}"]')
+                    btn.click()
+                    assert btn.get_attribute('aria-pressed') == 'true'
+                    assert page.locator('[data-app-grid] [data-app-card]:visible').count() == count, group
+                page.locator('[data-search]').fill('SelfTape')
+                assert page.locator('[data-app-grid] [data-app-card]:visible').count() == 1
+                page.locator('[data-search]').fill('nonexistent-project')
+                assert page.locator('[data-app-grid] [data-app-card]:visible').count() == 0
+                assert page.locator('[data-empty]').is_visible()
+                page.locator('[data-search]').fill('')
+                assert page.locator('[data-app-grid] [data-app-card]:visible').count() == 10
                 assert not errors, errors
                 print(f'PASS {width}px {theme}: navigation, focus, theme persistence, routes, reflow, screenshot')
                 ctx.close()
