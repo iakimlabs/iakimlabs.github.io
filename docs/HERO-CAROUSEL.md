@@ -5,3 +5,5 @@ Approved follow-up to the published redesign. Replaces the misleading static 01/
 Default rotation every six seconds; previous/next, four indicators, touch swipe, arrow keys, pause/play. Manual interaction stops rotation until explicitly restarted; hover and hidden tab pause the timer. Reduced-motion preference disables automatic start. No JavaScript: Apps remains visible with its link; no fake count or inactive controls.
 
 Gate: existing full quality workflow plus carousel timer/touch/no-script tests and navigation tests in all 24 palette/theme/viewport configurations. Feature branch only, not yet deployed. Full Jekyll build in CI because local dependency installation is unavailable.
+
+CI 49081887482 passed build, JS syntax, 336 contrast checks and 686 internal references; carousel initialization failed because five list selectors were accidentally reduced to single-element selectors during patch generation. Restored list selectors and added immediate JS runtime-error assertions. Full gate pending.

@@ -15,8 +15,12 @@ try:
         browser = p.chromium.launch(executable_path=chrome) if chrome else p.chromium.launch()
         ctx = browser.new_context(viewport={'width':390,'height':844}, has_touch=True, is_mobile=True)
         page = ctx.new_page()
+        errors = []
+        page.on('pageerror', lambda error: errors.append(str(error)))
         page.clock.install()
         page.goto(base, wait_until='load')
+        assert not errors, errors
+        assert page.locator('[data-carousel-controls]').is_visible()
         box = page.locator('[data-studio-carousel]')
         counter = box.locator('[data-carousel-count]:visible')
         assert counter.inner_text() == '01 / 04'
@@ -42,6 +46,7 @@ try:
         page.mouse.move(0, 0)
         page.clock.fast_forward(6100)
         assert counter.inner_text() == '04 / 04'
+        assert not errors, errors
         ctx.close()
 
         ctx = browser.new_context(reduced_motion='reduce')

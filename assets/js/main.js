@@ -92,9 +92,9 @@
 
 
   /* ── Studio direction carousel ────────────────────────── */
-  $('[data-studio-carousel]').forEach(function (box) {
-    var slides = $('[data-carousel-slide]', box);
-    var dots = $('[data-carousel-to]', box);
+  $$('[data-studio-carousel]').forEach(function (box) {
+    var slides = $$('[data-carousel-slide]', box);
+    var dots = $$('[data-carousel-to]', box);
     var controls = $('[data-carousel-controls]', box);
     var rotation = $('[data-carousel-rotation]', box);
     var track = $('[data-carousel-slides]', box);
@@ -164,7 +164,7 @@
     function preferenceChanged(event) { if (event.matches) setRunning(false); }
     if (reduce.addEventListener) reduce.addEventListener('change', preferenceChanged);
     else if (reduce.addListener) reduce.addListener(preferenceChanged);
-    $('[data-carousel-art]', box).forEach(function (art) {
+    $$('[data-carousel-art]', box).forEach(function (art) {
       art.addEventListener('touchstart', function (event) {
         start = event.touches.length === 1 ? { x: event.touches[0].clientX, y: event.touches[0].clientY } : null;
         touching = true;
@@ -186,7 +186,7 @@
       }, { passive: true });
       art.addEventListener('touchcancel', function () { start = null; touching = false; schedule(); }, { passive: true });
     });
-    $('[data-carousel-count]', box).forEach(function (el) { el.hidden = false; });
+    $$('[data-carousel-count]', box).forEach(function (el) { el.hidden = false; });
     controls.hidden = false;
     syncRotation();
     show(0);
