@@ -1,4 +1,10 @@
 # Select one palette; all visitors retain light/dark preference.
+# Available color schemes:
+# graphite_orange   - Graphite Orange
+# graphite_blue     - Graphite Blue
+# graphite_green    - Graphite Green
+# legacy_green      - Classic iakimlabs (original site palette)
+# Change active_palette to one of the keys above.
 active_palette: graphite_orange
 palettes:
   graphite_orange:
