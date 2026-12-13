@@ -19,6 +19,8 @@ New collections entries use studio-product layout when pre-release. No invented 
 
 Full catalog /products/ uses authoritative collections and Labs data, retains text search, category/testing/target-platform filters and truthful counts. Apps/Games/Engineering/Labs landing pages, legacy /web/ case list, existing URLs and contact subject retained. Journal link appears once page exists in A08. No changes to other repositories.
 
-Source checks: exact ten names, unique slugs, allowed stage values, existing legal source unchanged apart from index links, no private repo URLs in new public records. Mandatory build and Chrome regression in CI. Local full Jekyll unavailable in sandbox, as recorded in A06. Status: pending CI.
+Source checks: exact ten names, unique slugs, allowed stage values, existing legal source unchanged apart from index links, no private repo URLs in new public records. Mandatory build and Chrome regression in CI. Local full Jekyll unavailable in sandbox, as recorded in A06. Status: PASS at 3f2dad9; see final gate.
 
 First CI 49078461745: build, contrast, routes, first mobile reflow and category/status counts passed. Search interaction was blocked by a test-only ambiguous locator (input and cards shared data-search). Use accessible searchbox name; retain search assertions and repeat full gate.
+
+Final gate: CI 49078556426 succeeded at 3f2dad9aa73530ac63f0b1134751cdca5c0d1d97. All four palette builds and 24 responsive browser configurations passed, including ten-card catalog, category/testing filters, search, empty-state and existing routes/privacy. Local Node predicate fixture verified eight filters; full local Jekyll unavailable. Final human visual/privacy review still required before publication.
