@@ -7,7 +7,7 @@ Baseline: 423e1a679c0a6f2f8efcc130a3e8f7b0f0cd2273
 | A01 | Audit | Source and repository audit; live browser limitation recorded | Done (source audit) |
 | A02 | Web skills | Profile validation and regression CI | Passed: https://github.com/iakimlabs/iakimlabs-skills/actions/runs/49072849736 |
 | A03 | Brand identity | Proposed tokens and contrast; owner approval | Passed: owner approved; 12 proposed text contrast pairs pass |
-| A04 | Information architecture | Route/data contract review, approved publication scope | Design checks passed; awaiting owner publication-scope decision — REDESIGN-ARCHITECTURE.md |
+| A04 | Information architecture | Route/data contract review, approved publication scope | Passed: owner approved ten-project publication scope and architecture |
 | A05 | Design system | Responsive components, themes, contrast and interaction checks | Not started |
 | A06 | Homepage | Build and responsive smoke tests | Not started |
 | A07 | Directions and products | Approved facts/assets; route, privacy and status checks | Not started |

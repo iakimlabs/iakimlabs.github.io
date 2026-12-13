@@ -1,6 +1,6 @@
 # A04 — Information architecture and publication scope
 
-Status: DESIGN CHECKS PASS / OWNER PUBLICATION-SCOPE DECISION REQUIRED. No public templates changed.
+Status: APPROVED / DESIGN CHECKS PASS. No public templates changed.
 
 Baseline: 93a4671f2746b869794af28d263104fa8d357cb2. Web skills pinned at fe49099dcec5ad42cc5ef19ff6206d7bde3ac46e. Applied web-architect, jekyll-development, web-ux, web-seo and web-quality-gate. Existing tree, configuration, site guide, store buttons, status includes and legal routes reviewed. A03 is approved.
 
@@ -71,13 +71,13 @@ Mobile menu, keyboard/focus, light/dark, long translated labels, empty states an
 
 ## Publication scope gate
 
-Recommended initial scope: only content already public in the baseline (Mouse Crumbs and IFS), subject to factual/status verification and IFS screenshot/metrics privacy review. No additional product announcements until separately authorised. Apps and Labs may describe the direction without names; Journal stays empty until an approved entry exists. Alternatively, owner may provide an explicit list of additional projects approved for public announcement and their release/development status. The existing public IFS case is not evidence of permission to expose new internal data.
+APPROVED by owner: Mouse Crumbs, IFS, SelfTape, SysUtils, FlutterNoise, CatchRoute, MarbleShift, ArtemisIngest, Timmy Tested, iakimlabs-skills. All other projects are excluded. This authorizes public presentation, not invented availability, disclosure of confidential implementation details, customer data, or private repository links. Verify each description/status and asset before A07/A08. Existing privacy URLs and policy contents remain unchanged. Use truthful text-only cards if approved imagery is unavailable. Do not imply release or download availability without evidence.
 
 ## Validation
 
 - PASS: source inventory, existing routes and collection compatibility; all 12 existing URL patterns preserved; target route patterns are unique.
 - PASS: additive model retains legacy status fields, app privacy linkage, package and contact contracts.
 - PASS: approved A03 direction names and brand carried into IA.
-- OWNER DECISION REQUIRED: approve initial publication scope (existing public items only) or explicitly name additional projects. No names of unpublished projects written to this repository.
+- PASS: explicit owner approval for the ten named projects; all others excluded. Verify factual status and asset permissions at A07.
 - NOT RUN: Jekyll build and rendered navigation/HTTP/SEO checks, because this stage is documentation-only; required in implementation gates.
-- A05 starts after owner confirms publication scope. Production main untouched.
+- A05 may begin. Production main untouched.
