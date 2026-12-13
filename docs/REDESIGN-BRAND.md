@@ -1,6 +1,6 @@
 # A03 — Brand identity proposal
 
-Status: PROPOSED / OWNER APPROVAL REQUIRED. Not a production change.
+Status: APPROVED by owner. Design specification only; not a production change.
 
 Baseline: 423e1a679c0a6f2f8efcc130a3e8f7b0f0cd2273. Skills: web-studio at fe49099dcec5ad42cc5ef19ff6206d7bde3ac46e; brand-identity, web-design, web-accessibility, web-quality-gate. The skill library PR #2 passed CI; its main has not been changed by this task.
 
@@ -79,5 +79,5 @@ Public example:
 - PASS: baseline and existing logo source inspected; four relevant skill instructions read; public reference site text checked; proposed text contrast pairs calculated.
 - BLOCKED: published iakimlabs.com not retrievable through available web tool; actual desktop/mobile appearance and binary logo inspection not verified.
 - NOT RUN: rendered browser/keyboard and build tests (no production templates or CSS changed in A03); deferred to implementation gates.
-- OWNER DECISION REQUIRED: approve Option A, proposed palette, primary slogan, and overall editorial direction (or specify revisions). No changes to production assets/templates until approval.
-- A04 begins only after A03 is accepted; preserve routes, app privacy URLs, domain and email. No production merge before A10 approval.
+- APPROVED: owner explicitly accepted all A03 decisions: Independent Digital Lab, Ideas into reality, graphite/orange palette, retained logo geometry with recolouring, and Apps/Games/Engineering/Labs. Approval does not extend to unannounced projects or production publication.
+- A04 may begin; preserve routes, app privacy URLs, domain and email. No production merge before A10 approval.
