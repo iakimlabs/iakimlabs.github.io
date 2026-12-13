@@ -583,3 +583,20 @@ font[style] { background: none !important; box-shadow: none !important; }
 .studio-grid { display: grid; gap: var(--space-block); grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); }
 @media (max-width: 575.98px) { .hero-visual { max-width: 100%; padding-inline: 1rem; } .phone__grid { gap: .5rem .25rem; } .phone__app img, .phone__app .tile { width: 44px; height: 44px; } .float-chip { position: static; display: inline-flex; margin: .2rem; } .hero-visual .phone { margin-bottom: 1rem; } .info-list dd { text-align: start; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto !important; } }
+
+/* A05 reflow: Bootstrap row gutters must not exceed the container padding.
+   Shrink intrinsic flex/grid children rather than clipping the viewport. */
+@media (max-width: 575.98px) {
+  .container > .row { --bs-gutter-x: 1.5rem; }
+  .container .row > * { min-width: 0; }
+  .site-header .navbar-brand { margin-inline-end: .25rem; font-size: 1.05rem; gap: .35rem; }
+  .site-header .navbar-brand .logo-mark { width: 26px; height: 26px; }
+  .site-header .dropdown > .btn-icon { padding-inline: .25rem; }
+  .site-header .navbar > .container { gap: .25rem; }
+  .app-hero__text, .cta-band > *, .value > div, .contact-card > div, .policy-item__text { min-width: 0; max-width: 100%; }
+  .app-hero__text { flex-basis: 100%; }
+  .prose, .footer-links, .value, .feature, .status, .tag-list li, .btn { overflow-wrap: anywhere; }
+  .status { white-space: normal; max-width: 100%; }
+  .btn { max-width: 100%; }
+  .prose img, .store-badge img { max-width: 100%; object-fit: contain; }
+}

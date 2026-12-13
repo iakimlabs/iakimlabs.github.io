@@ -28,6 +28,18 @@ assert 'developer@iakimlabs.com' in (root / 'apps/mousecrumbs/privacy/index.html
 server = ThreadingHTTPServer(('127.0.0.1', 0), partial(SimpleHTTPRequestHandler, directory=str(root)))
 Thread(target=server.serve_forever, daemon=True).start()
 base = f'http://127.0.0.1:{server.server_port}'
+def assert_reflow(page, route, width):
+    result = page.evaluate("""() => ({
+      viewport: innerWidth,
+      scrollWidth: document.documentElement.scrollWidth,
+      offenders: Array.from(document.querySelectorAll('body *')).map(el => {
+        const r = el.getBoundingClientRect();
+        return {tag: el.tagName, cls: String(el.className).slice(0,120),
+                left: Math.round(r.left), right: Math.round(r.right)};
+      }).filter(r => r.right > innerWidth + 1 && r.right > r.left).slice(0,25)
+    })""")
+    assert result['scrollWidth'] <= result['viewport'], f'{route} at {width}px: {result}'
+
 try:
     with sync_playwright() as p, TemporaryDirectory() as temp:
         chrome = shutil.which('google-chrome') or shutil.which('chromium')
@@ -43,7 +55,7 @@ try:
                 page.wait_for_function("typeof bootstrap !== 'undefined'")
                 assert page.locator('html').get_attribute('data-bs-theme') == theme
                 assert page.locator('h1').count() == 1
-                assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+                assert_reflow(page, '/', width)
                 assert page.evaluate("""expected => {
                   const s=getComputedStyle(document.documentElement);
                   return s.getPropertyValue('--brand').trim().toLowerCase() === expected[0] &&
@@ -68,7 +80,7 @@ try:
                 for route in ('/apps/', '/apps/mousecrumbs/', '/web/ifs/', '/contact/', '/apps/mousecrumbs/privacy/'):
                     assert page.goto(base+route, wait_until='load').ok, route
                     assert page.locator('h1').count() == 1, route
-                    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), route
+                    assert_reflow(page, route, width)
                 assert not errors, errors
                 print(f'PASS {width}px {theme}: navigation, focus, theme persistence, routes, reflow, screenshot')
                 ctx.close()
