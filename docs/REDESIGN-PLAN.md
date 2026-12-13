@@ -11,7 +11,7 @@ Baseline: 423e1a679c0a6f2f8efcc130a3e8f7b0f0cd2273
 | A05 | Design system | Responsive components, themes, contrast and interaction checks | Passed: https://github.com/iakimlabs/iakimlabs.github.io/actions/runs/49075082941; 24 browser configurations and 336 contrast pairs |
 | A06 | Homepage | Build and responsive smoke tests | Passed: https://github.com/iakimlabs/iakimlabs.github.io/actions/runs/49078059525 |
 | A07 | Directions and products | Approved facts/assets; route, privacy and status checks | Passed: https://github.com/iakimlabs/iakimlabs.github.io/actions/runs/49078556426 |
-| A08 | Studio, Journal, Contact | Accurate copy and functional navigation/contact | Implemented; CI pending |
+| A08 | Studio, Journal, Contact | Accurate copy and functional navigation/contact | Passed: https://github.com/iakimlabs/iakimlabs.github.io/actions/runs/49078869296 |
 | A09 | Quality gate | Build, links, SEO, accessibility and browser regression, performance | Not started |
 | A10 | Publication | Owner approval, main merge, deployment verification | Not started |
 
