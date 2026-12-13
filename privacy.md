@@ -13,6 +13,7 @@ Each app has its own policy, because each one handles data differently.
 <div class="policy-list">
 {% assign policy_apps = site.apps | sort: 'order' %}
 {% for a in policy_apps %}
+  {% assign policy_path = a.url | append: 'privacy/' %}{% assign policy_page = site.pages | where: 'url', policy_path | first %}{% if policy_page %}
   <a class="policy-item" href="{{ a.url | append: 'privacy/' | relative_url }}">
     <img src="{{ a.icon | relative_url }}" alt="" width="48" height="48" loading="lazy">
     <span class="policy-item__text">
@@ -21,7 +22,7 @@ Each app has its own policy, because each one handles data differently.
     </span>
     <i class="bi bi-arrow-right"></i>
   </a>
-{% endfor %}
+{% endif %}{% endfor %}
 </div>
 
 ## This website

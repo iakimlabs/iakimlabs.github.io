@@ -1,67 +1,31 @@
 ---
 layout: default
 title: Contact
-description: Contact iakimlabs about our games and apps, or about working together.
+description: Get in touch with iakimlabs about product support, testing, engineering and collaboration.
 permalink: /contact/
+nav_section: contact
 ---
-<section class="page-hero">
-  <div class="container">
-    <p class="eyebrow">Contact</p>
-    <h1 class="page-title">Let's talk</h1>
-    <p class="lead page-lead">Questions about our games and apps, or an idea for cooperation — write to us, we usually reply within one business day.</p>
-  </div>
-</section>
-
-<section class="section pt-0">
-  <div class="container">
-    <div class="row g-4">
-      <div class="col-lg-7">
-        <form class="contact-form" data-mail-form data-mail-to="{{ site.email }}">
-          <div class="row g-3">
-            <div class="col-sm-6">
-              <label class="form-label" for="cf-name">Your name</label>
-              <input class="form-control" id="cf-name" name="name" required autocomplete="name">
-            </div>
-            <div class="col-sm-6">
-              <label class="form-label" for="cf-topic">Topic</label>
-              <select class="form-select" id="cf-topic" name="topic">
-                <option>Become a tester</option>
-                <option>App support</option>
-                <option>Cooperation</option>
-                <option>Other</option>
-              </select>
-            </div>
-            <div class="col-12">
-              <label class="form-label" for="cf-subject">Subject</label>
-              <input class="form-control" id="cf-subject" name="subject" placeholder="e.g. A Windows tool for my studio">
-            </div>
-            <div class="col-12">
-              <label class="form-label" for="cf-msg">Message</label>
-              <textarea class="form-control" id="cf-msg" name="message" rows="6" required placeholder="Tell us about your idea: platform, timeline, links…"></textarea>
-            </div>
-            <div class="col-12 d-flex flex-wrap align-items-center gap-3">
-              <button class="btn btn-brand btn-lg" type="submit"><i class="bi bi-send me-2"></i>Open in email app</button>
-              <span class="small text-body-secondary">The message opens in your email app — nothing is stored on this site.</span>
-            </div>
-          </div>
-        </form>
+<section class="page-hero studio-direction-hero"><div class="container"><p class="studio-kicker">Contact</p><h1 class="page-title">Let's connect.</h1><p class="lead page-lead">Questions about a project, testing, support or a possible collaboration? We'd like to hear from you.</p></div></section>
+<section class="section pt-0"><div class="container studio-preview-grid">
+  <div>
+    <form class="contact-form" data-mail-form data-mail-to="{{ site.email | escape }}">
+      <h2 class="section-title-sm">Write to the studio</h2>
+      <p class="text-body-secondary">This form prepares a message in your email app. It does not send or store your message on this website.</p>
+      <div class="row g-3">
+        <div class="col-sm-6"><label class="form-label" for="cf-name">Your name</label><input class="form-control" id="cf-name" name="name" required autocomplete="name" maxlength="120"></div>
+        <div class="col-sm-6"><label class="form-label" for="cf-topic">Topic</label><select class="form-select" id="cf-topic" name="topic"><option>General enquiry</option><option>Become a tester</option><option>App support</option><option>Engineering / collaboration</option><option>Press / media</option><option>Other</option></select></div>
+        <div class="col-12"><label class="form-label" for="cf-subject">Subject</label><input class="form-control" id="cf-subject" name="subject" maxlength="180" placeholder="What would you like to discuss?"></div>
+        <div class="col-12"><label class="form-label" for="cf-msg">Message</label><textarea class="form-control" id="cf-msg" name="message" rows="6" maxlength="3000" required placeholder="Tell us about your question or idea."></textarea></div>
+        <div class="col-12"><button class="btn btn-brand btn-lg" type="submit" data-mail-submit disabled>Open in email app <i class="bi bi-arrow-up-right" aria-hidden="true"></i></button></div>
       </div>
-      <div class="col-lg-5">
-        <div class="contact-cards">
-          <a class="contact-card" href="mailto:{{ site.email }}">
-            <span class="feature__icon"><i class="bi bi-envelope"></i></span>
-            <span><small>Email</small><b class="notranslate" translate="no">{{ site.email }}</b></span>
-          </a>
-          <a class="contact-card" href="https://github.com/{{ site.github_username }}" rel="noopener">
-            <span class="feature__icon"><i class="bi bi-github"></i></span>
-            <span><small>GitHub</small><b class="notranslate" translate="no">github.com/{{ site.github_username }}</b></span>
-          </a>
-          <div class="contact-card contact-card--static">
-            <span class="feature__icon"><i class="bi bi-translate"></i></span>
-            <span><small>Languages</small><b>English</b></span>
-          </div>
-        </div>
-      </div>
-    </div>
+      <div class="mt-3" data-mail-ready hidden><p role="status" class="text-body-secondary">Your email app should open. If it does not, use the link below.</p><a data-mail-draft class="link-arrow" href="mailto:{{ site.email }}">Open your prepared draft</a></div>
+      <noscript><p class="mt-3">JavaScript is needed to prepare a draft. You can email us directly at <a href="mailto:{{ site.email }}">{{ site.email }}</a>.</p></noscript>
+    </form>
   </div>
-</section>
+  <aside class="contact-cards" aria-label="Other ways to contact us">
+    <a class="contact-card" href="mailto:{{ site.email }}"><span class="feature__icon"><i class="bi bi-envelope" aria-hidden="true"></i></span><span><small>Email</small><b class="notranslate" translate="no">{{ site.email | escape }}</b></span></a>
+    <a class="contact-card" href="https://github.com/{{ site.github_username }}" rel="noopener"><span class="feature__icon"><i class="bi bi-github" aria-hidden="true"></i></span><span><small>Studio on GitHub</small><b class="notranslate" translate="no">iakimlabs</b></span></a>
+    <div class="studio-panel"><h2 class="section-title-sm">Product support</h2><p class="text-body-secondary">Tell us the project name, platform and version if relevant. For technical issues, a short description of what happened is helpful.</p><a class="link-arrow" href="{{ '/products/' | relative_url }}">Find a project</a></div>
+    <div class="studio-panel"><h2 class="section-title-sm">Privacy</h2><p class="text-body-secondary">Please do not include passwords, private files or other sensitive information in your first message.</p><a class="link-arrow" href="{{ '/privacy/' | relative_url }}">Privacy policies</a></div>
+  </aside>
+</div></section>

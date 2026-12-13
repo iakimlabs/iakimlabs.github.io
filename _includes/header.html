@@ -1,12 +1,12 @@
 <header class="site-header">
-  <nav class="navbar navbar-expand-lg" aria-label="Main navigation">
+  <nav class="navbar navbar-expand-xl" aria-label="Main navigation">
     <div class="container">
       <a class="navbar-brand brand notranslate" href="{{ '/' | relative_url }}" translate="no">
         {% include logo.html %}
         <span>iakim<b>labs</b></span>
       </a>
 
-      <div class="d-flex align-items-center gap-1 order-lg-last">
+      <div class="d-flex align-items-center gap-1 order-xl-last">
         <!-- Language (Google Translate) -->
         <div class="dropdown">
           <button class="btn btn-icon" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Language">
@@ -23,7 +23,7 @@
         </div>
 
         <!-- Theme -->
-        <button class="btn btn-icon" type="button" data-theme-toggle aria-label="Toggle dark / light theme">
+        <button class="btn btn-icon" type="button" data-theme-toggle aria-label="Dark mode" aria-pressed="false">
           <i class="bi bi-moon-stars theme-icon-dark"></i><i class="bi bi-sun theme-icon-light"></i>
         </button>
 
@@ -34,13 +34,16 @@
 
       <div class="collapse navbar-collapse" id="mainNav">
         <ul class="navbar-nav mx-auto">
+          {% assign section = page.nav_section %}
+          {% if page.collection == 'apps' %}{% if page.type == 'game' %}{% assign section = 'games' %}{% else %}{% assign section = 'apps' %}{% endif %}{% elsif page.collection == 'projects' %}{% assign section = 'engineering' %}{% elsif page.app %}{% assign policy_app = site.apps | where: 'slug', page.app | first %}{% if policy_app.type == 'game' %}{% assign section = 'games' %}{% else %}{% assign section = 'apps' %}{% endif %}{% endif %}
           {% for item in site.data.navigation %}
-            {% assign active = false %}
-            {% if page.url == item.url %}{% assign active = true %}
-            {% elsif item.url != '/' and page.url contains item.url %}{% assign active = true %}{% endif %}
+            {% assign nav_page = site.pages | where: 'url', item.url | first %}
+            {% if nav_page %}
+            {% assign active = false %}{% if page.url == item.url or section == item.section %}{% assign active = true %}{% endif %}
             <li class="nav-item">
-              <a class="nav-link{% if active %} active{% endif %}" href="{{ item.url | relative_url }}"{% if active %} aria-current="page"{% endif %}>{{ item.title }}</a>
+              <a class="nav-link{% if active %} active{% endif %}" href="{{ item.url | relative_url }}"{% if page.url == item.url %} aria-current="page"{% elsif active %} aria-current="location"{% endif %}>{{ item.title | escape }}</a>
             </li>
+            {% endif %}
           {% endfor %}
         </ul>
       </div>

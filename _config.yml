@@ -2,10 +2,10 @@
 #  iakimlabs.com — site settings
 # ───────────────────────────────────────────────
 title: iakimlabs
-tagline: Games & apps for mobile and PC
+tagline: Ideas into reality.
 description: >-
-  iakimlabs is an independent studio crafting games and apps for mobile, Windows and Steam,
-  plus custom web applications — starting on Android.
+  iakimlabs is an independent digital studio building thoughtful software, playful experiences
+  and reliable digital systems.
 url: "https://iakimlabs.com"
 baseurl: ""
 lang: en
@@ -38,7 +38,15 @@ collections:
     output: true
     permalink: /web/:name/
 
+permalink: /journal/:year/:month/:day/:title/
+
 defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: journal-post
+      nav_section: journal
   - scope:
       path: ""
       type: apps
@@ -65,3 +73,5 @@ exclude:
   - Gemfile.lock
   - vendor/
   - tools/
+  - tests/
+  - .github/

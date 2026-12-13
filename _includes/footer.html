@@ -10,9 +10,8 @@
       <div class="col-6 col-lg-2 offset-lg-1">
         <h2 class="footer-title">Studio</h2>
         <ul class="list-unstyled footer-links">
-          <li><a href="{{ '/apps/' | relative_url }}">Apps &amp; Games</a></li>
-          <li><a href="{{ '/web/' | relative_url }}">Web</a></li>
-          <li><a href="{{ '/about/' | relative_url }}">About</a></li>
+          {% for item in site.data.navigation %}{% assign nav_page = site.pages | where: 'url', item.url | first %}{% if nav_page %}<li><a href="{{ item.url | relative_url }}">{{ item.title | escape }}</a></li>{% endif %}{% endfor %}
+          <li><a href="{{ '/products/' | relative_url }}">All projects</a></li>
         </ul>
       </div>
       <div class="col-6 col-lg-2">
@@ -21,8 +20,9 @@
           <li><a href="{{ '/privacy/' | relative_url }}">All privacy policies</a></li>
           {% assign apps_sorted = site.apps | sort: 'order' %}
           {% for a in apps_sorted %}
+          {% assign policy_path = a.url | append: 'privacy/' %}{% assign policy_page = site.pages | where: 'url', policy_path | first %}{% if policy_page %}
           <li><a href="{{ a.url | append: 'privacy/' | relative_url }}"><span class="notranslate" translate="no">{{ a.title }}</span> privacy</a></li>
-          {% endfor %}
+          {% endif %}{% endfor %}
         </ul>
       </div>
       <div class="col-lg-3">

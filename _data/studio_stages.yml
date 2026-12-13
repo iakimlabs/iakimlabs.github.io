@@ -1,0 +1,16 @@
+released:
+  label: Released
+  icon: bi-check-circle
+  style: live
+beta:
+  label: Private beta
+  icon: bi-bug
+  style: closed-testing
+in-development:
+  label: In development
+  icon: bi-tools
+  style: in-development
+research:
+  label: Research
+  icon: bi-lightbulb
+  style: in-development

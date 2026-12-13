@@ -1,0 +1,13 @@
+---
+layout: default
+title: Engineering
+description: "Engineering systems and integration projects by iakimlabs."
+permalink: /engineering/
+nav_section: engineering
+---
+<section class="page-hero studio-direction-hero"><div class="container"><p class="studio-kicker">Studio / Engineering</p><h1 class="page-title">Engineering</h1><p class="lead page-lead">We build reliable digital systems, document platforms and integration services for real workflows.</p><a class="link-arrow" href="{{ '/products/' | relative_url }}">All projects <i class="bi bi-arrow-right" aria-hidden="true"></i></a><a class="link-arrow ms-3" href="{{ '/web/' | relative_url }}">Web case studies</a></div></section>
+<section class="section pt-0" aria-labelledby="engineering-work"><div class="container"><h2 id="engineering-work" class="section-title">Our engineering.</h2>
+{% assign items = site.projects | sort: 'order' %}
+<div class="app-grid">{% for item in items %}{% include project-card.html project=item %}{% endfor %}</div>
+</div></section>
+<section class="section pt-0"><div class="container"><div class="studio-contact"><div><h2 class="section-title-sm">Have something in mind?</h2><p class="mb-0">Get in touch about our work or a possible collaboration.</p></div><a class="btn btn-brand" href="{{ '/contact/' | relative_url }}">Contact us</a></div></div></section>

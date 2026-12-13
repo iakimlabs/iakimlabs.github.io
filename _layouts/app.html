@@ -13,7 +13,7 @@ layout: default
     <div class="container">
       <nav aria-label="breadcrumb">
         <ol class="breadcrumb">
-          <li class="breadcrumb-item"><a href="{{ '/apps/' | relative_url }}">Apps &amp; Games</a></li>
+          <li class="breadcrumb-item"><a href="{{ '/products/' | relative_url }}">All projects</a></li>
           <li class="breadcrumb-item active notranslate" translate="no" aria-current="page">{{ app.title }}</li>
         </ol>
       </nav>
@@ -54,7 +54,7 @@ layout: default
       <!-- Screenshots -->
       {% if app.screenshots and app.screenshots.size > 0 %}
       <div class="shots" data-shots>
-        <div class="shots__track" tabindex="0" aria-label="Screenshots">
+        <div class="shots__track" role="region" tabindex="0" aria-label="Screenshots">
           {% for s in app.screenshots %}
           <figure class="shot"><img src="{{ s | relative_url }}" alt="{{ app.title }} screenshot {{ forloop.index }}" loading="lazy"></figure>
           {% endfor %}
@@ -100,7 +100,7 @@ layout: default
               {% if app.min_android %}<div><dt>{% if app.min_ios %}Android{% else %}Requires{% endif %}</dt><dd>{% if app.min_ios %}{{ app.min_android }}+{% else %}Android {{ app.min_android }}+{% endif %}</dd></div>{% endif %}
               {% if app.min_windows %}<div><dt>{% if app.min_android or app.min_ios %}Windows{% else %}Requires{% endif %}</dt><dd>{% if app.min_android or app.min_ios %}{{ app.min_windows }}{% else %}Windows {{ app.min_windows }}{% endif %}</dd></div>{% endif %}
               {% if app.min_ios %}<div><dt>{% if app.min_android %}iOS{% else %}Requires{% endif %}</dt><dd>{% if app.min_android %}{{ app.min_ios }}+{% else %}iOS {{ app.min_ios }}+{% endif %}</dd></div>{% endif %}
-              {% if app.version %}<div><dt>Version</dt><dd>{{ app.version }}</dd></div>{% endif %}
+              {% if app.version %}<div><dt>{{ app.version_label | default: 'Version' }}</dt><dd>{{ app.version }}</dd></div>{% endif %}
               {% if app.updated %}<div><dt>Updated</dt><dd>{{ app.updated | date: '%b %-d, %Y' }}</dd></div>{% endif %}
               {% if app.languages %}<div><dt>Languages</dt><dd>{{ app.languages | join: ', ' }}</dd></div>{% endif %}
               {% if app.price %}<div><dt>Price</dt><dd>{{ app.price }}</dd></div>{% endif %}
@@ -126,7 +126,7 @@ layout: default
     <div class="container">
       <div class="section-head">
         <h2 class="section-title-sm mb-0">More from <span class="notranslate" translate="no">iakimlabs</span></h2>
-        <a class="link-arrow" href="{{ '/apps/' | relative_url }}">All apps <i class="bi bi-arrow-right"></i></a>
+        <a class="link-arrow" href="{{ '/products/' | relative_url }}">All projects <i class="bi bi-arrow-right"></i></a>
       </div>
       <div class="app-grid">
         {% for a in others %}{% if a.url != page.url %}{% include app-card.html app=a %}{% endif %}{% endfor %}

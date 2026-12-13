@@ -1,0 +1,15 @@
+---
+layout: default
+title: Labs
+description: Creative experiments and developer tooling at iakimlabs.
+permalink: /labs/
+nav_section: labs
+---
+<section class="page-hero"><div class="container"><p class="studio-kicker">Studio / Labs</p><h1 class="page-title">Labs</h1><p class="lead page-lead">A place to explore ideas, prototypes and creative technology. These projects are works in progress.</p></div></section>
+<section class="section pt-0"><div class="container">
+  {% assign labs = site.data.labs | sort: 'order' %}
+  {% for lab in labs %}
+  <article id="{{ lab.id }}" class="studio-lab-detail studio-panel"><p class="studio-kicker">{{ lab.category | escape }}</p><h2 class="section-title">{{ lab.title | escape }}</h2><p class="section-lead mb-3">{{ lab.summary | escape }}</p>{% include studio-stage.html stage=lab.stage label=lab.status_label %}<p class="mt-3 mb-0 text-body-secondary">No public launch or download is announced here.</p></article>
+  {% endfor %}
+</div></section>
+<section class="section pt-0"><div class="container"><a class="link-arrow" href="{{ '/products/' | relative_url }}">All projects <i class="bi bi-arrow-right" aria-hidden="true"></i></a></div></section>

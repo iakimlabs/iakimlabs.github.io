@@ -1,0 +1,13 @@
+---
+layout: default
+title: Games
+description: "Playful experiences and games by iakimlabs."
+permalink: /games/
+nav_section: games
+---
+<section class="page-hero studio-direction-hero"><div class="container"><p class="studio-kicker">Studio / Games</p><h1 class="page-title">Games</h1><p class="lead page-lead">Games built around curiosity, discovery and the joy of play — from calm experiences to mechanical puzzles.</p><a class="link-arrow" href="{{ '/products/' | relative_url }}">All projects <i class="bi bi-arrow-right" aria-hidden="true"></i></a></div></section>
+<section class="section pt-0" aria-labelledby="games-work"><div class="container"><h2 id="games-work" class="section-title">Our games.</h2>
+{% assign items = site.apps | where: 'type', 'game' | sort: 'order' %}
+<div class="app-grid">{% for item in items %}{% include app-card.html app=item %}{% endfor %}</div>
+</div></section>
+<section class="section pt-0"><div class="container"><div class="studio-contact"><div><h2 class="section-title-sm">Have something in mind?</h2><p class="mb-0">Get in touch about our work or a possible collaboration.</p></div><a class="btn btn-brand" href="{{ '/contact/' | relative_url }}">Contact us</a></div></div></section>

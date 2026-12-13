@@ -1,0 +1,31 @@
+---
+layout: default
+---
+{% assign item = page %}
+{% if item.collection == 'projects' %}{% assign section_url = '/engineering/' %}{% assign section_title = 'Engineering' %}{% elsif item.type == 'game' %}{% assign section_url = '/games/' %}{% assign section_title = 'Games' %}{% else %}{% assign section_url = '/apps/' %}{% assign section_title = 'Apps' %}{% endif %}
+<section class="page-hero">
+  <div class="container">
+    <nav aria-label="Breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="{{ section_url | relative_url }}">{{ section_title }}</a></li><li class="breadcrumb-item active" aria-current="page">{{ item.title | escape }}</li></ol></nav>
+    <div class="mb-3">{% include studio-stage.html stage=item.studio_stage %}</div>
+    <h1 class="page-title notranslate" translate="no">{{ item.title | escape }}</h1>
+    <p class="lead page-lead">{{ item.tagline | escape }}</p>
+  </div>
+</section>
+<section class="section pt-0">
+  <div class="container studio-preview-grid">
+    <div class="prose">{{ content }}</div>
+    <aside class="studio-panel">
+      <h2 class="section-title-sm">Project information</h2>
+      <dl class="info-list">
+        <div><dt>Direction</dt><dd>{{ section_title }}</dd></div>
+        {% if item.platforms %}<div><dt>Target platforms</dt><dd>{{ item.platforms | join: ', ' }}</dd></div>{% endif %}
+        {% if item.genre %}<div><dt>Category</dt><dd>{{ item.genre | escape }}</dd></div>{% endif %}
+        <div><dt>Availability</dt><dd>Not publicly released</dd></div>
+      </dl>
+      {% if item.tags %}<ul class="tag-list" aria-label="Technologies">{% for tag in item.tags %}<li>{{ tag | escape }}</li>{% endfor %}</ul>{% endif %}
+      <p class="mt-3 text-body-secondary">Questions about the project?</p>
+      <a class="btn btn-brand" href="{{ '/contact/' | relative_url }}?subject={{ item.title | append: ' enquiry' | uri_escape }}">Contact the studio</a>
+    </aside>
+  </div>
+</section>
+<section class="section pt-0"><div class="container"><a class="link-arrow" href="{{ '/products/' | relative_url }}">All projects <i class="bi bi-arrow-right" aria-hidden="true"></i></a></div></section>

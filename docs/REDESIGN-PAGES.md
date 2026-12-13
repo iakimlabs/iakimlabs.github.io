@@ -1,0 +1,5 @@
+# A08 — Studio, Journal, Contact
+
+Studio leads with the four approved directions and principles, with the founder credit lower on the page. Existing /about/ remains canonical. All public copy is in English. No fabricated team size, news, releases or response-time promises. Journal has real Jekyll post layout, four approved categories and truthful empty state; no posts are manufactured. Contact retains developer@iakimlabs.com and prefilled tester subject, improves named field access, subject-line handling and mailto encoding, and exposes a fallback draft link. Form still does not submit data to a server. No new tracking or dependencies. Existing website and app privacy statements remain unchanged.
+
+Local Node fixture passed for the mailto encoding, recipient and subject sanitisation; full local Jekyll unavailable due to missing gems and DNS. Browser CI checks journal, Studio, contact subject/topic, required fields and generated mailto draft using synthetic data; does not send mail. No production change. Status: PASS, run 49078869296 (all four palettes / 24 browser configurations).

@@ -1,10 +1,21 @@
-- title: Home
-  url: /
-- title: Apps & Games
+- title: Apps
   url: /apps/
-- title: Web
-  url: /web/
-- title: About
+  section: apps
+- title: Games
+  url: /games/
+  section: games
+- title: Engineering
+  url: /engineering/
+  section: engineering
+- title: Labs
+  url: /labs/
+  section: labs
+- title: Studio
   url: /about/
+  section: studio
+- title: Journal
+  url: /journal/
+  section: journal
 - title: Contact
   url: /contact/
+  section: contact

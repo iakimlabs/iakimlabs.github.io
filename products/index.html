@@ -1,0 +1,44 @@
+---
+layout: default
+title: All projects
+description: Explore all public iakimlabs apps, games, engineering projects and experiments.
+permalink: /products/
+---
+{% assign apps = site.apps | sort: 'order' %}
+{% assign games = apps | where: 'type', 'game' %}
+{% assign tools = apps | where: 'type', 'app' %}
+{% assign engineering = site.projects | sort: 'order' %}
+{% assign labs = site.data.labs | sort: 'order' %}
+{% assign testing = 0 %}{% assign android = 0 %}{% assign ios = 0 %}{% assign windows = 0 %}{% assign steam = 0 %}
+{% for a in apps %}
+  {% if a.status == 'closed-testing' or a.android_status == 'closed-testing' or a.ios_status == 'testflight' or a.studio_stage == 'beta' %}{% assign testing = testing | plus: 1 %}{% endif %}
+  {% if a.platforms contains 'Android' %}{% assign android = android | plus: 1 %}{% endif %}
+  {% if a.platforms contains 'iOS' %}{% assign ios = ios | plus: 1 %}{% endif %}
+  {% if a.platforms contains 'Windows' %}{% assign windows = windows | plus: 1 %}{% endif %}
+  {% if a.platforms contains 'Steam' %}{% assign steam = steam | plus: 1 %}{% endif %}
+{% endfor %}
+<section class="page-hero"><div class="container"><p class="studio-kicker">Made at iakimlabs</p><h1 class="page-title">All projects</h1><p class="lead page-lead">Explore apps, games, engineering systems and experiments. Status and target-platform information are shown separately from public availability.</p></div></section>
+<section class="section pt-0"><div class="container">
+  <div class="catalog-bar" data-catalog>
+    <div class="filters" role="group" aria-label="Filter projects">
+      <button class="filter active" type="button" data-filter="all" aria-pressed="true">All <span>{{ apps.size | plus: engineering.size | plus: labs.size }}</span></button>
+      <button class="filter" type="button" data-filter="app" aria-pressed="false">Apps <span>{{ tools.size }}</span></button>
+      <button class="filter" type="button" data-filter="game" aria-pressed="false">Games <span>{{ games.size }}</span></button>
+      <button class="filter" type="button" data-filter="engineering" aria-pressed="false">Engineering <span>{{ engineering.size }}</span></button>
+      <button class="filter" type="button" data-filter="labs" aria-pressed="false">Labs <span>{{ labs.size }}</span></button>
+      <button class="filter" type="button" data-filter="testing" aria-pressed="false">In testing <span>{{ testing }}</span></button>
+      {% if android > 0 %}<button class="filter" type="button" data-filter="android" aria-pressed="false">Android <span>{{ android }}</span></button>{% endif %}
+      {% if ios > 0 %}<button class="filter" type="button" data-filter="ios" aria-pressed="false">iOS <span>{{ ios }}</span></button>{% endif %}
+      {% if windows > 0 %}<button class="filter" type="button" data-filter="windows" aria-pressed="false">Windows <span>{{ windows }}</span></button>{% endif %}
+      {% if steam > 0 %}<button class="filter" type="button" data-filter="steam" aria-pressed="false">Steam <span>{{ steam }}</span></button>{% endif %}
+    </div>
+    <label class="search"><i class="bi bi-search" aria-hidden="true"></i><input type="search" placeholder="Search projects…" aria-label="Search projects" data-search></label>
+  </div>
+  <p class="small text-body-secondary" aria-live="polite" data-result-count>{{ apps.size | plus: engineering.size | plus: labs.size }} projects</p>
+  <div class="app-grid" data-app-grid>
+    {% for a in apps %}{% include app-card.html app=a %}{% endfor %}
+    {% for p in engineering %}{% include project-card.html project=p %}{% endfor %}
+    {% for lab in labs %}{% include lab-card.html lab=lab %}{% endfor %}
+  </div>
+  <div class="empty-state d-none" data-empty><p class="mb-0">Nothing found. Try another filter or search term.</p></div>
+</div></section>

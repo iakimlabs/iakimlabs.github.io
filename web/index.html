@@ -1,24 +1,9 @@
 ---
 layout: default
-title: Web
-description: Web applications by iakimlabs — internal systems, integrations and document platforms.
+title: Web case studies
+description: Engineering case studies from iakimlabs.
 permalink: /web/
+nav_section: engineering
 ---
-{% assign projects_sorted = site.projects | sort: 'order' %}
-<section class="page-hero">
-  <div class="container">
-    <p class="eyebrow">Web</p>
-    <h1 class="page-title">Web applications</h1>
-    <p class="lead page-lead">Beyond games and apps, we build custom web systems — internal tools, integrations and document platforms for companies.</p>
-  </div>
-</section>
-
-<section class="section pt-0">
-  <div class="container">
-    <div class="app-grid">
-      {% for p in projects_sorted %}{% include project-card.html project=p %}{% endfor %}
-    </div>
-  </div>
-</section>
-
-{% include cta.html title="Need a web application?" text="Tell us what you need — we'll reply within a day with the next steps." %}
+<section class="page-hero"><div class="container"><p class="studio-kicker">Engineering</p><h1 class="page-title">Web case studies</h1><p class="lead page-lead">Explore our work on web-based systems and document platforms.</p><a class="link-arrow" href="{{ '/engineering/' | relative_url }}">All engineering projects <i class="bi bi-arrow-right" aria-hidden="true"></i></a></div></section>
+<section class="section pt-0"><div class="container"><div class="app-grid">{% assign projects = site.projects | where: 'case_study', true | sort: 'order' %}{% for project in projects %}{% include project-card.html project=project %}{% endfor %}</div></div></section>

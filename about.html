@@ -1,61 +1,25 @@
 ---
 layout: default
-title: About
-description: About iakimlabs — an independent studio making games and apps for mobile, Windows and Steam.
+title: Studio
+description: Meet iakimlabs, an independent digital studio exploring software, games, engineering and creative technology.
 permalink: /about/
+nav_section: studio
 ---
-{% assign st = site.data.studio %}
-<section class="page-hero">
-  <div class="container">
-    <p class="eyebrow">About</p>
-    <h1 class="page-title">An independent game &amp; app studio</h1>
-    <p class="lead page-lead">{{ st.about_short }}</p>
-  </div>
-</section>
-
-<section class="section pt-0">
-  <div class="container">
-    <div class="row g-5">
-      <div class="col-lg-7">
-        <div class="prose">
-          {{ st.about_long | markdownify }}
-        </div>
-      </div>
-      <div class="col-lg-5">
-        <div class="person-card">
-          <div class="person-card__avatar notranslate" translate="no">{{ st.founder.name | slice: 0 }}{{ st.founder.name | split: ' ' | last | slice: 0 }}</div>
-          <div>
-            <h2 class="person-card__name notranslate" translate="no">{{ st.founder.name }}</h2>
-            <p class="person-card__role">{{ st.founder.role }}</p>
-          </div>
-          <div class="person-card__links">
-            <a class="btn btn-ghost btn-sm" href="mailto:{{ site.email }}"><i class="bi bi-envelope me-1"></i>Email</a>
-            <a class="btn btn-ghost btn-sm" href="https://github.com/{{ st.founder.github }}" rel="noopener"><i class="bi bi-github me-1"></i>GitHub</a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="section section--alt">
-  <div class="container">
-    <div class="section-head">
-      <div><p class="eyebrow">Principles</p><h2 class="section-title">How we work</h2></div>
-    </div>
-    <div class="row g-3">
-      {% for v in st.values %}
-      <div class="col-sm-6 col-lg-3">
-        <div class="feature h-100">
-          <span class="feature__icon"><i class="bi {{ v.icon }}"></i></span>
-          <h3 class="feature__title">{{ v.title }}</h3>
-          <p class="feature__text">{{ v.text }}</p>
-        </div>
-      </div>
-      {% endfor %}
-    </div>
-  </div>
-</section>
-
-<div class="pt-5"></div>
-{% include cta.html title="Have an idea or a question?" text="We're always happy to talk about games, apps, Windows and Steam." %}
+{% assign studio = site.data.studio %}
+<section class="page-hero studio-direction-hero"><div class="container"><p class="studio-kicker">Studio</p><h1 class="studio-display">Independent by design.</h1><p class="lead page-lead">{{ studio.about_short | escape }}</p></div></section>
+<section class="section pt-0" aria-labelledby="studio-story"><div class="container studio-story-grid">
+  <div><p class="studio-kicker">Our approach</p><h2 id="studio-story" class="section-title">Curious by nature.</h2></div>
+  <div class="prose">{{ studio.about_long | markdownify }}</div>
+</div></section>
+<section class="section section--alt" aria-labelledby="studio-directions"><div class="container">
+  <div class="section-head"><div><p class="studio-kicker">What we do</p><h2 id="studio-directions" class="section-title">One studio, four directions.</h2></div><a class="link-arrow" href="{{ '/products/' | relative_url }}">All projects <i class="bi bi-arrow-right" aria-hidden="true"></i></a></div>
+  <div class="studio-directions__grid">{% assign directions = site.data.directions | sort: 'order' %}{% for direction in directions %}<article class="studio-direction studio-direction--{{ direction.id }}"><div class="studio-direction__top"><span class="studio-direction__index">0{{ direction.order }}</span><i class="bi {{ direction.icon }}" aria-hidden="true"></i></div><h3><a class="stretched-link" href="{{ direction.url | relative_url }}">{{ direction.title | escape }}</a></h3><p>{{ direction.summary | escape }}</p><span class="studio-direction__arrow" aria-hidden="true"><i class="bi bi-arrow-up-right"></i></span></article>{% endfor %}</div>
+</div></section>
+<section class="section" aria-labelledby="studio-values-title"><div class="container"><p class="studio-kicker">Principles</p><h2 id="studio-values-title" class="section-title">How we work.</h2>
+  <div class="studio-values mt-4">{% for value in studio.values %}<article><i class="bi {{ value.icon }}" aria-hidden="true"></i><h3>{{ value.title | escape }}</h3><p>{{ value.text | escape }}</p></article>{% endfor %}</div>
+</div></section>
+<section class="section section--alt" aria-labelledby="founder-title"><div class="container studio-story-grid">
+  <div><p class="studio-kicker">Behind the studio</p><h2 id="founder-title" class="section-title">Founded with curiosity.</h2><p class="section-lead">An independent approach to building software and exploring ideas.</p></div>
+  <div class="person-card"><div class="person-card__avatar" aria-hidden="true">{{ studio.founder.name | slice: 0 }}{{ studio.founder.name | split: ' ' | last | slice: 0 }}</div><div><h3 class="person-card__name notranslate" translate="no">{{ studio.founder.name | escape }}</h3><p class="person-card__role">{{ studio.founder.role | escape }}</p></div><div class="person-card__links"><a class="btn btn-ghost btn-sm" href="{{ '/contact/' | relative_url }}">Contact the studio</a></div></div>
+</div></section>
+<section class="section"><div class="container"><div class="studio-contact"><div><h2 class="section-title">Let's build something.</h2><p>Questions about our work or a possible collaboration?</p></div><a class="btn btn-brand btn-lg" href="{{ '/contact/' | relative_url }}">Get in touch</a></div></div></section>
