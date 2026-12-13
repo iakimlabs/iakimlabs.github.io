@@ -15,9 +15,13 @@
     document.documentElement.setAttribute('data-bs-theme', t);
   })();
 </script>
-{% seo %}
+{% assign brand_root = '/assets/img/brand/' | append: site.data.theme.active_palette %}
+{% assign brand_logo = brand_root | append: '/logo-512.png' %}
+{% assign brand_og = brand_root | append: '/og.png' %}
+{% capture seo_markup %}{% seo %}{% endcapture %}
+{{ seo_markup | replace: '/assets/img/logo-512.png', brand_logo | replace: '/assets/img/og.png', brand_og }}
 <link rel="icon" href="{{ '/assets/img/favicon.svg' | relative_url }}" type="image/svg+xml">
-<link rel="apple-touch-icon" href="{{ '/assets/img/logo-512.png' | relative_url }}">
+<link rel="apple-touch-icon" href="{{ brand_logo | relative_url }}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Space+Grotesk:wght@500;600;700&display=swap">

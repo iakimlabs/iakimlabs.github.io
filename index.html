@@ -1,155 +1,100 @@
 ---
 layout: default
-title: Games & apps for mobile and PC
-body_class: home
+title: Ideas into reality
+body_class: home studio-home
+description: An independent digital studio building thoughtful software, playful experiences and reliable digital systems.
 ---
-{% assign apps_sorted = site.apps | sort: 'order' %}
-{% assign featured = apps_sorted | where: 'featured', true %}
-
-<!-- ═══ Hero ═══ -->
-<section class="hero">
-  <div class="hero__bg" aria-hidden="true"></div>
-  <div class="container">
-    <div class="row align-items-center g-5">
-      <div class="col-lg-6">
-        <p class="eyebrow"><span class="dot"></span>Independent game &amp; app studio</p>
-        <h1 class="hero__title">We craft <span class="text-gradient">games &amp; apps</span> for phones, PCs and Steam.</h1>
-        <p class="hero__lead">{{ site.data.studio.about_short }}</p>
-        <div class="d-flex flex-wrap gap-2 mt-4">
-          <a class="btn btn-brand btn-lg" href="{{ '/apps/' | relative_url }}">Explore our apps <i class="bi bi-arrow-right ms-1"></i></a>
-          <a class="btn btn-ghost btn-lg" href="{{ '/contact/' | relative_url }}">Work with us</a>
-        </div>
-        <ul class="hero__facts">
-          <li><i class="bi bi-windows"></i>Mobile, Windows &amp; Steam</li>
-          <li><i class="bi bi-phone-vibrate"></i>Tested on real hardware</li>
-          <li><i class="bi bi-shield-check"></i>Privacy-friendly</li>
-        </ul>
+<section class="studio-hero" aria-labelledby="studio-title">
+  <div class="container studio-hero__grid">
+    <div class="studio-hero__copy">
+      <p class="studio-kicker">Independent digital studio</p>
+      <h1 id="studio-title" class="studio-display">Ideas into <span>reality.</span></h1>
+      <p class="studio-hero__lead">{{ site.data.studio.hero_lead | escape }}</p>
+      <div class="d-flex flex-wrap gap-2">
+        <a class="btn btn-brand btn-lg" href="#directions">Explore our world <i class="bi bi-arrow-down-right" aria-hidden="true"></i></a>
+        <a class="btn btn-ghost btn-lg" href="{{ '/about/' | relative_url }}">Meet the studio</a>
       </div>
-
-      <div class="col-lg-6">
-        <div class="hero-visual" aria-hidden="true">
-          <div class="phone">
-            <div class="phone__notch"></div>
-            <div class="phone__screen">
-              <div class="phone__status"><span>9:41</span><span><i class="bi bi-reception-4"></i> <i class="bi bi-battery-full"></i></span></div>
-              <div class="phone__grid">
-                {% for a in apps_sorted limit: 4 %}
-                <div class="phone__app"><img src="{{ a.icon | relative_url }}" alt=""><span class="notranslate" translate="no">{{ a.title }}</span></div>
-                {% endfor %}
-                <div class="phone__app phone__app--soon"><span class="tile"><i class="bi bi-plus-lg"></i></span><span>Next</span></div>
-              </div>
-              {% assign hf = featured | first %}
-              {% if hf %}
-              <div class="phone__feature">
-                <img src="{{ hf.icon | relative_url }}" alt="">
-                <div><b class="notranslate" translate="no">{{ hf.title }}</b><small>{{ site.data.statuses[hf.status].label }} · {{ hf.genre }}</small></div>
-              </div>
-              {% endif %}
-              <div class="phone__lines"><span></span><span></span><span></span></div>
-              <div class="phone__card">
-                <span class="phone__card-label">Platforms</span>
-                <span class="phone__card-meta">Android &middot; iOS &middot; Windows &middot; Steam &middot; Web</span>
-              </div>
-            </div>
-          </div>
-          <div class="float-chip float-chip--a"><i class="bi bi-android2"></i>Android</div>
-          <div class="float-chip float-chip--ios"><i class="bi bi-apple"></i>iOS</div>
-          <div class="float-chip float-chip--b"><i class="bi bi-windows"></i>Windows</div>
-          <div class="float-chip float-chip--c"><i class="bi bi-steam"></i>Steam</div>
-          <div class="float-chip float-chip--d"><i class="bi bi-globe2"></i>Web</div>
-        </div>
-      </div>
+    </div>
+    <div class="studio-orbit" aria-hidden="true">
+      {% include studio-orbit.html %}
+      <div class="studio-orbit__label"><span>01 / 04</span><span>Curiosity in motion</span></div>
     </div>
   </div>
 </section>
-
-<!-- ═══ Featured apps ═══ -->
-<section class="section">
+<section id="directions" class="section studio-directions" aria-labelledby="directions-title">
   <div class="container">
     <div class="section-head">
-      <div>
-        <p class="eyebrow">Our work</p>
-        <h2 class="section-title">Apps &amp; games</h2>
-      </div>
-      <a class="link-arrow" href="{{ '/apps/' | relative_url }}">View all <i class="bi bi-arrow-right"></i></a>
+      <div><p class="studio-kicker">What we do</p><h2 id="directions-title" class="section-title">Different worlds. One studio.</h2></div>
+      <p class="section-lead">From a practical everyday tool to a game or a complex digital system — each idea has a place to grow.</p>
     </div>
-    <div class="app-grid">
-      {% for a in featured %}{% include app-card.html app=a %}{% endfor %}
-      <a class="app-card app-card--placeholder" href="{{ '/apps/' | relative_url }}">
-        <span class="placeholder-icon"><i class="bi bi-stars"></i></span>
-        <h3 class="app-card__title">More on the way</h3>
-        <p class="app-card__tagline">New games and apps are in development. Follow the catalog for updates.</p>
-      </a>
-    </div>
-  </div>
-</section>
-
-<!-- ═══ Services ═══ -->
-<section class="section section--alt">
-  <div class="container">
-    <div class="section-head section-head--center">
-      <p class="eyebrow">What we do</p>
-      <h2 class="section-title">From idea to release</h2>
-      <p class="section-lead">We build games and apps for phones, Windows PCs and Steam — and custom web applications for companies.</p>
-    </div>
-    <div class="row g-3">
-      {% for s in site.data.studio.services %}
-      <div class="col-sm-6 col-lg">
-        <div class="feature feature--lg h-100{% if s.url %} feature--link{% endif %}">
-          <span class="feature__icon"><i class="bi {{ s.icon }}"></i></span>
-          <h3 class="feature__title">{% if s.url %}<a class="stretched-link" href="{{ s.url | relative_url }}">{{ s.title }}</a>{% else %}{{ s.title }}{% endif %}</h3>
-          <p class="feature__text">{{ s.text }}</p>
-        </div>
-      </div>
+    <div class="studio-directions__grid">
+      {% assign directions = site.data.directions | sort: 'order' %}
+      {% for direction in directions %}
+      {% assign target_page = site.pages | where: 'url', direction.url | first %}
+      {% assign target = direction.url %}
+      {% unless target_page %}{% assign target = direction.fallback %}{% endunless %}
+      {% assign first_char = target | slice: 0 %}
+      <article class="studio-direction studio-direction--{{ direction.id }}">
+        <div class="studio-direction__top"><span class="studio-direction__index">0{{ direction.order }}</span><i class="bi {{ direction.icon }}" aria-hidden="true"></i></div>
+        <h3><a class="stretched-link" href="{% if first_char == '#' %}{{ target }}{% else %}{{ target | relative_url }}{% endif %}">{{ direction.title | escape }}</a></h3>
+        <p>{{ direction.summary | escape }}</p>
+        <span class="studio-direction__arrow" aria-hidden="true"><i class="bi bi-arrow-up-right"></i></span>
+      </article>
       {% endfor %}
     </div>
   </div>
 </section>
-
-<!-- ═══ Web projects ═══ -->
-{% assign web_projects = site.projects | sort: 'order' %}
-{% if web_projects.size > 0 %}
-<section class="section">
+<section id="selected-work" class="section section--alt" aria-labelledby="work-title">
   <div class="container">
-    <div class="section-head">
-      <div>
-        <p class="eyebrow">Web</p>
-        <h2 class="section-title">Web applications</h2>
-      </div>
-      <a class="link-arrow" href="{{ '/web/' | relative_url }}">View all <i class="bi bi-arrow-right"></i></a>
-    </div>
-    <div class="app-grid">
-      {% for p in web_projects limit: 3 %}{% include project-card.html project=p %}{% endfor %}
-    </div>
-  </div>
-</section>
-{% endif %}
-
-<!-- ═══ About teaser ═══ -->
-<section class="section section--alt">
-  <div class="container">
-    <div class="row g-5 align-items-center">
-      <div class="col-lg-5">
-        <p class="eyebrow">About the studio</p>
-        <h2 class="section-title">Small team, big attention to detail</h2>
-        <p class="text-body-secondary">{{ site.data.studio.about_short }}</p>
-        <a class="link-arrow" href="{{ '/about/' | relative_url }}">More about us <i class="bi bi-arrow-right"></i></a>
-      </div>
-      <div class="col-lg-7">
-        <div class="row g-3">
-          {% for v in site.data.studio.values %}
-          <div class="col-sm-6">
-            <div class="value">
-              <i class="bi {{ v.icon }}"></i>
-              <div><h3>{{ v.title }}</h3><p>{{ v.text }}</p></div>
-            </div>
-          </div>
-          {% endfor %}
+    <div class="section-head"><div><p class="studio-kicker">Made at iakimlabs</p><h2 id="work-title" class="section-title">Selected work.</h2></div><a class="link-arrow" href="{{ '/apps/' | relative_url }}">Discover apps &amp; games <i class="bi bi-arrow-right" aria-hidden="true"></i></a></div>
+    <div class="studio-work-grid">
+      {% assign featured_apps = site.apps | where: 'featured', true | sort: 'order' %}
+      {% for app in featured_apps limit: 2 %}
+      <article class="studio-work studio-work--app">
+        <div class="studio-work__visual"><img src="{{ app.icon | relative_url }}" width="112" height="112" alt="" loading="lazy"></div>
+        <div class="studio-work__body"><p class="studio-kicker">{% if app.type == 'game' %}Game{% else %}App{% endif %}</p>
+          <h3><a href="{{ app.url | relative_url }}" class="stretched-link">{{ app.title | escape }}</a></h3><p>{{ app.tagline | escape }}</p>
+          {% assign platform = app.platforms | first | default: 'Android' %}
+          {% include status-badge.html status=app.status platform=platform %}
         </div>
-      </div>
+      </article>
+      {% endfor %}
+      {% assign featured_projects = site.projects | where: 'featured', true | sort: 'order' %}
+      {% for project in featured_projects limit: 2 %}
+      <article class="studio-work studio-work--engineering">
+        <div class="studio-work__visual studio-work__visual--engineering" aria-hidden="true"><svg viewBox="0 0 240 160" width="240" height="160" fill="none"><rect x="35" y="24" width="170" height="112" rx="12" stroke="currentColor" stroke-width="2"/><path d="M35 58H205M88 58V136M104 80H184M104 98H170M104 116H178" stroke="currentColor" stroke-width="2"/><circle cx="51" cy="42" r="3" fill="currentColor"/><circle cx="64" cy="42" r="3" fill="currentColor"/></svg></div>
+        <div class="studio-work__body"><p class="studio-kicker">Engineering</p><h3><a href="{{ project.url | relative_url }}" class="stretched-link">{{ project.title | escape }}</a></h3><p>{{ project.tagline | escape }}</p><span class="status status--web">Case study</span></div>
+      </article>
+      {% endfor %}
     </div>
   </div>
 </section>
-
-<div class="pt-5"></div>
-{% include cta.html %}
+<section id="inside-labs" class="section studio-labs" aria-labelledby="labs-title">
+  <div class="container studio-labs__grid">
+    <div><p class="studio-kicker">Inside the Labs</p><h2 id="labs-title" class="section-title">Curiosity is part of the process.</h2></div>
+    <div><p class="section-lead">We make room for exploration: new tools, experiments and creative ideas. Some become products. Others teach us something useful.</p>
+      {% assign labs_page = site.pages | where: 'url', '/labs/' | first %}
+      {% if labs_page %}<a class="link-arrow mt-3" href="{{ '/labs/' | relative_url }}">Explore the Labs <i class="bi bi-arrow-right" aria-hidden="true"></i></a>{% endif %}
+    </div>
+  </div>
+</section>
+<section class="section section--alt" aria-labelledby="principles-title">
+  <div class="container">
+    <div class="section-head"><div><p class="studio-kicker">How we work</p><h2 id="principles-title" class="section-title">Independent by design.</h2></div><p class="section-lead">Useful software should feel intuitive, games should spark curiosity, and complex systems should make life simpler.</p></div>
+    <div class="studio-values">
+      {% for value in site.data.studio.values %}
+      <article><i class="bi {{ value.icon }}" aria-hidden="true"></i><h3>{{ value.title | escape }}</h3><p>{{ value.text | escape }}</p></article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% if site.posts.size > 0 %}
+<section class="section" aria-labelledby="news-title"><div class="container">
+  <div class="section-head"><div><p class="studio-kicker">Journal</p><h2 id="news-title" class="section-title">From the studio.</h2></div><a href="{{ '/journal/' | relative_url }}" class="link-arrow">Read the journal</a></div>
+  <div class="studio-grid">{% for post in site.posts limit: 3 %}<article class="studio-panel"><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%b %d, %Y' }}</time><h3><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></h3><p>{{ post.description | escape }}</p></article>{% endfor %}</div>
+</div></section>
+{% endif %}
+<section class="section" aria-labelledby="studio-contact-title"><div class="container"><div class="studio-contact">
+  <div><p class="studio-kicker">Let's connect</p><h2 id="studio-contact-title" class="section-title">Have something in mind?</h2><p>Get in touch about our products, testing or a possible collaboration.</p></div>
+  <a class="btn btn-brand btn-lg" href="{{ '/contact/' | relative_url }}">Get in touch <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
+</div></div></section>

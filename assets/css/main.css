@@ -600,3 +600,45 @@ font[style] { background: none !important; box-shadow: none !important; }
   .btn { max-width: 100%; }
   .prose img, .store-badge img { max-width: 100%; object-fit: contain; }
 }
+
+/* A06 — editorial studio landing */
+.studio-hero { padding-block: clamp(3rem, 7vw, 7rem); border-bottom: 1px solid var(--line); }
+.studio-hero__grid, .studio-labs__grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: clamp(1.5rem, 5vw, 5rem); align-items: center; }
+.studio-hero .studio-display { margin: 1.25rem 0; color: var(--bs-emphasis-color); max-width: 10ch; }
+.studio-hero .studio-display span { color: var(--brand-ink); }
+.studio-hero__lead { color: var(--bs-secondary-color); max-width: 34rem; font-size: clamp(1.1rem, 2vw, 1.35rem); line-height: 1.6; margin-bottom: 2rem; }
+.studio-orbit { position: relative; min-width: 0; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); padding: clamp(.7rem, 2vw, 1.5rem); }
+.studio-orbit__svg { width: 100%; height: auto; display: block; }
+.studio-orbit__label { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .5rem; color: var(--bs-secondary-color); font-family: var(--font-mono); font-size: .75rem; }
+.studio-directions__grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
+.studio-direction { position: relative; border-top: 2px solid var(--line-strong); padding: 1.25rem 1rem 2.5rem; min-width: 0; }
+.studio-direction:hover, .studio-direction:focus-within { border-color: var(--brand-ink); background: var(--surface); }
+.studio-direction__top { display: flex; justify-content: space-between; align-items: center; color: var(--brand-ink); margin-bottom: 2rem; }
+.studio-direction__top i { font-size: 1.7rem; }
+.studio-direction__index { font-family: var(--font-mono); font-size: .8rem; }
+.studio-direction h3 { font-size: clamp(1.2rem, 2vw, 1.6rem); overflow-wrap: anywhere; }
+.studio-direction h3 a, .studio-work h3 a { color: var(--bs-emphasis-color); text-decoration: none; }
+.studio-direction p, .studio-work p, .studio-values p, .studio-contact p { color: var(--bs-secondary-color); }
+.studio-direction__arrow { position: absolute; bottom: .75rem; right: 1rem; color: var(--brand-ink); }
+.studio-direction--labs .studio-direction__top, .studio-direction--labs .studio-direction__arrow { color: var(--brand-2); }
+.studio-work-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1rem, 2vw, 2rem); }
+.studio-work { position: relative; display: flex; flex-direction: column; min-width: 0; border: 1px solid var(--line); border-radius: var(--radius); background: var(--bs-body-bg); }
+.studio-work:hover, .studio-work:focus-within { border-color: var(--brand-ink); }
+.studio-work__visual { display: grid; place-items: center; min-height: 11rem; background: var(--surface-2); border-radius: var(--radius) var(--radius) 0 0; color: var(--brand-ink); }
+.studio-work__visual img { border-radius: 22%; }
+.studio-work__visual svg { max-width: 100%; height: auto; }
+.studio-work__visual--engineering { color: var(--brand-2); }
+.studio-work__body { padding: var(--space-block); }
+.studio-work__body .studio-kicker { color: var(--brand-ink); margin-bottom: .5rem; }
+.studio-work h3 { font-size: clamp(1.25rem, 2.4vw, 1.8rem); overflow-wrap: anywhere; }
+.studio-labs { border-bottom: 1px solid var(--line); }
+.studio-labs .studio-kicker { color: var(--brand-2); }
+.studio-values { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 1.5rem; }
+.studio-values article { padding-top: 1.25rem; border-top: 1px solid var(--line-strong); min-width: 0; }
+.studio-values article i { color: var(--brand-ink); font-size: 1.5rem; }
+.studio-values h3 { font-size: 1.25rem; margin: .8rem 0 .5rem; }
+.studio-contact { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1.5rem; padding: clamp(1.25rem, 4vw, 3rem); border: 1px solid var(--line-strong); border-radius: var(--radius); background: var(--surface); }
+.studio-contact > div { min-width: 0; }
+.studio-contact p:last-child { margin-bottom: 0; }
+@media (max-width: 991.98px) { .studio-hero__grid, .studio-labs__grid { grid-template-columns: minmax(0,1fr); } .studio-orbit { max-width: 32rem; } .studio-directions__grid, .studio-values { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+@media (max-width: 575.98px) { .studio-directions__grid, .studio-work-grid, .studio-values { grid-template-columns: minmax(0,1fr); } .studio-direction__top { margin-bottom: 1rem; } .studio-hero .studio-display { max-width: none; } }

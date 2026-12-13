@@ -13,6 +13,12 @@ palette = config['palettes'][config['active_palette']]
 root = Path('_site').resolve()
 assert palette['primary'].lower() in (root / 'assets/css/theme.css').read_text().lower()
 assert palette['primary'].lower() in (root / 'assets/img/favicon.svg').read_text().lower()
+brand = root / 'assets/img/brand' / config['active_palette']
+for name in ('logo-512.png', 'og.png'):
+    assert (brand / name).read_bytes().startswith(b'\x89PNG\r\n\x1a\n'), name
+home = (root / 'index.html').read_text()
+assert f"/assets/img/brand/{config['active_palette']}/og.png" in home
+assert f"/assets/img/brand/{config['active_palette']}/logo-512.png" in home
 routes = ['/', '/apps/', '/apps/mousecrumbs/', '/apps/mousecrumbs/privacy/',
           '/web/', '/web/ifs/', '/about/', '/contact/', '/privacy/', '/404.html',
           '/robots.txt', '/sitemap.xml']
@@ -56,6 +62,15 @@ try:
                 assert not errors, errors
                 assert page.locator('html').get_attribute('data-bs-theme') == theme
                 assert page.locator('h1').count() == 1
+                assert page.locator('h1').inner_text() == 'Ideas into reality.'
+                assert page.locator('.studio-direction').count() == 4
+                assert page.locator('.studio-orbit__svg').is_visible()
+                assert page.locator('.phone').count() == 0
+                for link in page.locator('main a[href]').evaluate_all('(els) => els.map(a => a.getAttribute("href"))'):
+                    if link.startswith('/'):
+                        assert page.request.get(base + link).ok, link
+                    elif link.startswith('#'):
+                        assert page.locator(link).count() == 1, link
                 assert_reflow(page, '/', width)
                 assert page.evaluate("""expected => {
                   const s=getComputedStyle(document.documentElement);

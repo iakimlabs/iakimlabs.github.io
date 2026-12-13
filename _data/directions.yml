@@ -1,0 +1,28 @@
+- id: apps
+  title: Apps
+  summary: Useful tools for everyday life and focused workflows.
+  url: /apps/
+  fallback: /apps/
+  icon: bi-grid-1x2
+  order: 1
+- id: games
+  title: Games
+  summary: Playful experiences designed around curiosity and discovery.
+  url: /games/
+  fallback: /apps/
+  icon: bi-controller
+  order: 2
+- id: engineering
+  title: Engineering
+  summary: Reliable digital systems, integrations and web applications.
+  url: /engineering/
+  fallback: /web/
+  icon: bi-braces
+  order: 3
+- id: labs
+  title: Labs
+  summary: A space for ideas, prototypes and creative technology.
+  url: /labs/
+  fallback: "#inside-labs"
+  icon: bi-bezier2
+  order: 4
