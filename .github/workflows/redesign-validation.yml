@@ -1,7 +1,7 @@
 name: Redesign validation
 on:
   push:
-    branches: [feature/studio-redesign]
+    branches: [feature/studio-redesign, feature/hero-carousel]
   pull_request:
     branches: [main]
 permissions:
@@ -35,6 +35,7 @@ jobs:
             python -m playwright install chromium
           fi
       - run: python tests/site_quality.py
+      - run: python tests/carousel_smoke.py
       - name: Install isolated audit tools
         run: npm install --prefix "$RUNNER_TEMP/studio-audit" --ignore-scripts --no-audit --no-fund --no-save axe-core@4.10.3 lighthouse@12.8.2
       - name: Accessibility and lab performance

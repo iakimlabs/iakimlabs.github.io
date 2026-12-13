@@ -90,6 +90,108 @@
     if (current === 'ar') document.documentElement.setAttribute('dir', 'rtl');
   }
 
+
+  /* ── Studio direction carousel ────────────────────────── */
+  $('[data-studio-carousel]').forEach(function (box) {
+    var slides = $('[data-carousel-slide]', box);
+    var dots = $('[data-carousel-to]', box);
+    var controls = $('[data-carousel-controls]', box);
+    var rotation = $('[data-carousel-rotation]', box);
+    var track = $('[data-carousel-slides]', box);
+    if (slides.length < 2 || slides.length !== dots.length || !controls || !rotation || !track) return;
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+    var index = 0, timer = null, running = !reduce.matches;
+    var hovered = false, touching = false, start = null;
+    var interval = 6000;
+
+    function clear() {
+      if (timer !== null) window.clearTimeout(timer);
+      timer = null;
+    }
+    function schedule() {
+      clear();
+      if (running && !hovered && !touching && !document.hidden) {
+        timer = window.setTimeout(function () { show(index + 1); }, interval);
+      }
+    }
+    function syncRotation() {
+      rotation.textContent = running ? 'Pause' : 'Play';
+      rotation.setAttribute('aria-label', running ? 'Pause automatic slides' : 'Start automatic slides');
+      track.setAttribute('aria-live', running ? 'off' : 'polite');
+    }
+    function setRunning(value) {
+      running = value;
+      syncRotation();
+      schedule();
+    }
+    function show(next) {
+      index = (next + slides.length) % slides.length;
+      slides.forEach(function (slide, i) { slide.hidden = i !== index; });
+      dots.forEach(function (dot, i) { dot.setAttribute('aria-current', String(i === index)); });
+      schedule();
+    }
+    function manual(next) {
+      setRunning(false);
+      show(next);
+    }
+    $('[data-carousel-prev]', box).addEventListener('click', function () { manual(index - 1); });
+    $('[data-carousel-next]', box).addEventListener('click', function () { manual(index + 1); });
+    dots.forEach(function (dot, i) {
+      dot.addEventListener('click', function () { manual(i); });
+    });
+    /* Keep the requested button action even when focusin pauses rotation. */
+    var rotationIntent = null;
+    rotation.addEventListener('pointerdown', function () { rotationIntent = !running; });
+    rotation.addEventListener('pointercancel', function () { rotationIntent = null; });
+    rotation.addEventListener('click', function () {
+      var next = rotationIntent === null ? !running : rotationIntent;
+      rotationIntent = null;
+      setRunning(next);
+    });
+    box.addEventListener('focusin', function (event) {
+      if (!box.contains(event.relatedTarget)) setRunning(false);
+    });
+    box.addEventListener('mouseenter', function () { hovered = true; clear(); });
+    box.addEventListener('mouseleave', function () { hovered = false; schedule(); });
+    box.addEventListener('keydown', function (event) {
+      if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+      event.preventDefault();
+      var rtl = getComputedStyle(box).direction === 'rtl';
+      manual(index + ((event.key === 'ArrowRight') !== rtl ? 1 : -1));
+      dots[index].focus();
+    });
+    document.addEventListener('visibilitychange', schedule);
+    function preferenceChanged(event) { if (event.matches) setRunning(false); }
+    if (reduce.addEventListener) reduce.addEventListener('change', preferenceChanged);
+    else if (reduce.addListener) reduce.addListener(preferenceChanged);
+    $('[data-carousel-art]', box).forEach(function (art) {
+      art.addEventListener('touchstart', function (event) {
+        start = event.touches.length === 1 ? { x: event.touches[0].clientX, y: event.touches[0].clientY } : null;
+        touching = true;
+        clear();
+      }, { passive: true });
+      art.addEventListener('touchend', function (event) {
+        var first = start, last = event.changedTouches[0];
+        start = null;
+        touching = false;
+        if (first && last && event.touches.length === 0) {
+          var dx = last.clientX - first.x, dy = last.clientY - first.y;
+          if (Math.abs(dx) >= 45 && Math.abs(dx) > Math.abs(dy) * 1.3) {
+            var rtl = getComputedStyle(box).direction === 'rtl';
+            manual(index + ((dx < 0) !== rtl ? 1 : -1));
+            return;
+          }
+        }
+        schedule();
+      }, { passive: true });
+      art.addEventListener('touchcancel', function () { start = null; touching = false; schedule(); }, { passive: true });
+    });
+    $('[data-carousel-count]', box).forEach(function (el) { el.hidden = false; });
+    controls.hidden = false;
+    syncRotation();
+    show(0);
+  });
+
   /* ── Catalog filters & search ──────────────────────────── */
   var catalog = $('[data-catalog]');
   if (catalog) {

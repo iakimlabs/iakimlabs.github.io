@@ -67,8 +67,13 @@ try:
                 assert page.locator('h1').count() == 1
                 assert page.locator('h1').inner_text() == 'Ideas into reality.'
                 assert page.locator('.studio-direction').count() == 4
-                assert page.locator('.studio-orbit__svg').is_visible()
+                assert page.locator('.studio-orbit__svg:visible').count() == 1
                 assert page.locator('.phone').count() == 0
+                carousel = page.locator('[data-studio-carousel]')
+                assert carousel.locator('[data-carousel-slide]').count() == 4
+                assert carousel.locator('[data-carousel-rotation]').inner_text() == 'Play'
+                assert carousel.locator('[data-carousel-count]:visible').inner_text() == '01 / 04'
+                assert carousel.locator('[data-carousel-to][aria-current="true"]').count() == 1
                 for link in page.locator('main a[href]').evaluate_all('(els) => els.map(a => a.getAttribute("href"))'):
                     if link.startswith('/'):
                         assert page.request.get(base + link).ok, link
@@ -89,6 +94,19 @@ try:
                     page.locator('#mainNav').wait_for(state='visible')
                     assert page.locator('.navbar-toggler').get_attribute('aria-expanded') == 'true'
                     page.locator('.navbar-toggler').click()
+                carousel.locator('[data-carousel-next]').click()
+                assert carousel.locator('[data-carousel-count]:visible').inner_text() == '02 / 04'
+                carousel.locator('[data-carousel-to="3"]').click()
+                assert carousel.locator('[data-carousel-count]:visible').inner_text() == '04 / 04'
+                carousel.locator('[data-carousel-next]').click()
+                assert carousel.locator('[data-carousel-count]:visible').inner_text() == '01 / 04'
+                carousel.locator('[data-carousel-prev]').click()
+                assert carousel.locator('[data-carousel-count]:visible').inner_text() == '04 / 04'
+                carousel.locator('[data-carousel-to="3"]').focus()
+                page.keyboard.press('ArrowLeft')
+                assert carousel.locator('[data-carousel-count]:visible').inner_text() == '03 / 04'
+                assert carousel.locator('[data-carousel-slide]:visible a').get_attribute('href') == '/engineering/'
+                assert_reflow(page, '/', width)
                 page.locator('[data-theme-toggle]').click()
                 other = 'light' if theme == 'dark' else 'dark'
                 assert page.locator('html').get_attribute('data-bs-theme') == other, errors

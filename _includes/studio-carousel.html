@@ -1,0 +1,29 @@
+<section class="studio-orbit studio-carousel" data-studio-carousel aria-label="Studio directions" aria-roledescription="carousel">
+  {% assign carousel_directions = site.data.directions | sort: 'order' %}
+  <div class="studio-carousel__slides" data-carousel-slides aria-live="off">
+    {% for direction in carousel_directions %}
+    <div class="studio-carousel__slide" data-carousel-slide role="group" aria-roledescription="slide" aria-label="{{ forloop.index }} of {{ forloop.length }}: {{ direction.title | escape }}"{% unless forloop.first %} hidden{% endunless %}>
+      <div class="studio-carousel__art" data-carousel-art>
+        {% include studio-direction-art.html direction=direction.id %}
+      </div>
+      <div class="studio-carousel__caption">
+        <a class="studio-carousel__link" href="{{ direction.url | relative_url }}">{{ direction.title | escape }} <span aria-hidden="true">↗</span></a>
+        <span class="studio-carousel__count" data-carousel-count hidden>0{{ forloop.index }} / 0{{ forloop.length }}</span>
+      </div>
+      <p class="studio-carousel__summary">{{ direction.summary | escape }}</p>
+    </div>
+    {% endfor %}
+  </div>
+  <div class="studio-carousel__controls" data-carousel-controls hidden>
+    <button type="button" class="studio-carousel__button studio-carousel__rotation" data-carousel-rotation aria-label="Pause automatic slides">Pause</button>
+    <div class="studio-carousel__dots" role="group" aria-label="Choose a studio direction">
+      {% for direction in carousel_directions %}
+      <button type="button" class="studio-carousel__dot" data-carousel-to="{{ forloop.index0 }}" aria-label="Show {{ direction.title | escape }}" aria-current="{% if forloop.first %}true{% else %}false{% endif %}"><span aria-hidden="true"></span></button>
+      {% endfor %}
+    </div>
+    <div class="studio-carousel__arrows">
+      <button type="button" class="studio-carousel__button" data-carousel-prev aria-label="Previous slide"><span aria-hidden="true">←</span></button>
+      <button type="button" class="studio-carousel__button" data-carousel-next aria-label="Next slide"><span aria-hidden="true">→</span></button>
+    </div>
+  </div>
+</section>

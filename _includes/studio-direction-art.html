@@ -1,0 +1,56 @@
+{% if include.direction == 'labs' %}
+  {% include studio-orbit.html %}
+{% else %}
+<svg viewBox="0 0 480 420" class="studio-orbit__svg" focusable="false" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" stroke-linejoin="round" stroke-linecap="round">
+  <g stroke="var(--line-strong)" stroke-width="1">
+    <circle cx="240" cy="210" r="180"/>
+    <circle cx="240" cy="210" r="137" stroke-dasharray="2 8"/>
+    <path d="M40 210H440M240 30V390" stroke-dasharray="3 8"/>
+  </g>
+  {% case include.direction %}
+  {% when 'apps' %}
+  <g stroke="var(--brand-2)" stroke-width="2.5">
+    <rect x="60" y="110" width="126" height="190" rx="18"/>
+    <path d="M80 140H166M80 266H166"/>
+    <rect x="294" y="122" width="126" height="190" rx="18"/>
+    <path d="M314 152H400M314 278H400"/>
+  </g>
+  <rect x="151" y="54" width="178" height="312" rx="30" fill="var(--surface)" stroke="var(--brand)" stroke-width="3"/>
+  <rect x="172" y="87" width="136" height="224" rx="13" fill="var(--surface-2)" stroke="var(--line-strong)" stroke-width="1.5"/>
+  <g fill="var(--brand)">
+    <rect x="187" y="111" width="45" height="45" rx="10"/>
+    <rect x="248" y="172" width="45" height="45" rx="10"/>
+  </g>
+  <g stroke="var(--brand-2)" stroke-width="2.5">
+    <rect x="248" y="111" width="45" height="45" rx="10"/>
+    <rect x="187" y="172" width="45" height="45" rx="10"/>
+    <path d="M189 246H289M189 264H262"/>
+  </g>
+  <path d="M222 333H258" stroke="var(--brand)" stroke-width="3"/>
+  {% when 'games' %}
+  <g stroke="var(--brand-2)" stroke-width="2" opacity=".8">
+    <path d="M84 112L126 70L168 112L126 154Z M310 308L352 266L394 308L352 350Z"/>
+    <circle cx="352" cy="100" r="22"/>
+    <path d="M103 318h42m-21-21v42"/>
+  </g>
+  <path d="M139 149H341Q367 149 380 182L401 257Q411 293 385 302Q365 309 347 288L307 246H173L133 288Q115 309 95 302Q69 293 79 257L100 182Q113 149 139 149Z" fill="var(--surface)" stroke="var(--brand)" stroke-width="3"/>
+  <path d="M155 174V222M131 198H179" stroke="var(--brand)" stroke-width="8"/>
+  <g fill="var(--brand-2)">
+    <circle cx="325" cy="176" r="8"/><circle cx="346" cy="197" r="8"/><circle cx="325" cy="218" r="8"/><circle cx="304" cy="197" r="8"/>
+  </g>
+  <path d="M218 198H262" stroke="var(--line-strong)" stroke-width="3"/>
+  {% when 'engineering' %}
+  <g stroke="var(--brand-2)" stroke-width="2.5">
+    <path d="M90 120H156L186 158M390 120H324L294 158M90 300H156L186 262M390 300H324L294 262"/>
+    <rect x="53" y="86" width="74" height="68" rx="12" fill="var(--surface)"/>
+    <rect x="353" y="86" width="74" height="68" rx="12" fill="var(--surface)"/>
+    <rect x="53" y="266" width="74" height="68" rx="12" fill="var(--surface)"/>
+    <rect x="353" y="266" width="74" height="68" rx="12" fill="var(--surface)"/>
+    <path d="M72 108H108M72 120H108M72 132H96M372 108H408M372 120H408M372 132H396M72 288H108M72 300H108M72 312H96M372 288H408M372 300H408M372 312H396"/>
+  </g>
+  <rect x="155" y="125" width="170" height="170" rx="24" fill="var(--surface)" stroke="var(--brand)" stroke-width="3"/>
+  <path d="M215 182L187 210L215 238M265 182L293 210L265 238M249 172L231 248" stroke="var(--brand)" stroke-width="4"/>
+  <g fill="var(--brand)"><circle cx="155" cy="210" r="6"/><circle cx="325" cy="210" r="6"/><circle cx="240" cy="125" r="6"/><circle cx="240" cy="295" r="6"/></g>
+  {% endcase %}
+</svg>
+{% endif %}
