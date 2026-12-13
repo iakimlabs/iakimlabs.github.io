@@ -12,7 +12,7 @@
   onScroll();
 
   /* ── Theme toggle ──────────────────────────────────────── */
-  $('[data-theme-toggle]').forEach(function (btn) {
+  $$('[data-theme-toggle]').forEach(function (btn) {
     var syncTheme = function () {
       var dark = document.documentElement.getAttribute('data-bs-theme') === 'dark';
       btn.setAttribute('aria-pressed', String(dark));

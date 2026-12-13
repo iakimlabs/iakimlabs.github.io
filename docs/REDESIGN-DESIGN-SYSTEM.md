@@ -17,3 +17,5 @@ Edit only `active_palette` in `_data/theme.yml`, then commit and build. Availabl
 
 ### Reflow correction
 CI at bba9bdc passed Jekyll, JS syntax, all 336 contrast pairs and Chrome startup. Browser failed at 320px homepage horizontal reflow. Corrected oversized Bootstrap row gutters relative to container padding, header sizing and narrow flex/text wrapping. Added overflow diagnostic (viewport and offending elements), retaining the same assertion. Browser revalidation required.
+
+CI at 97538d7 passed initial 320px homepage reflow, focus and menu checks; stopped on theme switching. Root cause: a single-element selector was mistakenly used before `.forEach`, aborting main.js. Restored the multi-element selector; added early uncaught JS error assertion. Full gate still pending.

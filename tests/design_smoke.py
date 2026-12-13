@@ -53,6 +53,7 @@ try:
                 page.on('pageerror', lambda error: errors.append(str(error)))
                 page.goto(base, wait_until='load')
                 page.wait_for_function("typeof bootstrap !== 'undefined'")
+                assert not errors, errors
                 assert page.locator('html').get_attribute('data-bs-theme') == theme
                 assert page.locator('h1').count() == 1
                 assert_reflow(page, '/', width)
@@ -72,7 +73,7 @@ try:
                     page.locator('.navbar-toggler').click()
                 page.locator('[data-theme-toggle]').click()
                 other = 'light' if theme == 'dark' else 'dark'
-                assert page.locator('html').get_attribute('data-bs-theme') == other
+                assert page.locator('html').get_attribute('data-bs-theme') == other, errors
                 assert page.locator('[data-theme-toggle]').get_attribute('aria-pressed') == str(other == 'dark').lower()
                 page.reload(wait_until='load')
                 assert page.locator('html').get_attribute('data-bs-theme') == other
