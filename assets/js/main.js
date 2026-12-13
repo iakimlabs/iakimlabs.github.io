@@ -12,11 +12,17 @@
   onScroll();
 
   /* ── Theme toggle ──────────────────────────────────────── */
-  $$('[data-theme-toggle]').forEach(function (btn) {
+  $('[data-theme-toggle]').forEach(function (btn) {
+    var syncTheme = function () {
+      var dark = document.documentElement.getAttribute('data-bs-theme') === 'dark';
+      btn.setAttribute('aria-pressed', String(dark));
+    };
+    syncTheme();
     btn.addEventListener('click', function () {
       var root = document.documentElement;
       var next = root.getAttribute('data-bs-theme') === 'dark' ? 'light' : 'dark';
       root.setAttribute('data-bs-theme', next);
+      syncTheme();
       try { localStorage.setItem('theme', next); } catch (e) {}
     });
   });
@@ -121,7 +127,7 @@
   /* ── Screenshot carousel buttons ───────────────────────── */
   $$('[data-shots]').forEach(function (box) {
     var track = $('.shots__track', box);
-    var step = function (dir) { track.scrollBy({ left: dir * track.clientWidth * 0.8, behavior: 'smooth' }); };
+    var step = function (dir) { track.scrollBy({ left: dir * track.clientWidth * 0.8, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); };
     var prev = $('[data-shots-prev]', box), next = $('[data-shots-next]', box);
     if (prev) prev.addEventListener('click', function () { step(-1); });
     if (next) next.addEventListener('click', function () { step(1); });

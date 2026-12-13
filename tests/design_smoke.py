@@ -1,0 +1,71 @@
+"""Feature branch smoke tests; no deployment or artifact uploads."""
+from pathlib import Path
+from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
+from functools import partial
+from threading import Thread
+from tempfile import TemporaryDirectory
+from playwright.sync_api import sync_playwright
+
+root = Path('_site').resolve()
+routes = ['/', '/apps/', '/apps/mousecrumbs/', '/apps/mousecrumbs/privacy/',
+          '/web/', '/web/ifs/', '/about/', '/contact/', '/privacy/', '/404.html',
+          '/robots.txt', '/sitemap.xml']
+for route in routes:
+    path = root / route.lstrip('/')
+    if route.endswith('/'):
+        path /= 'index.html'
+    assert path.is_file(), route
+assert not (root / 'docs').exists()
+assert not (root / 'tests').exists()
+assert 'com.iakimlabs.mouse_crumbs' in (root / 'apps/mousecrumbs/privacy/index.html').read_text()
+assert 'developer@iakimlabs.com' in (root / 'apps/mousecrumbs/privacy/index.html').read_text()
+server = ThreadingHTTPServer(('127.0.0.1', 0), partial(SimpleHTTPRequestHandler, directory=str(root)))
+Thread(target=server.serve_forever, daemon=True).start()
+base = f'http://127.0.0.1:{server.server_port}'
+try:
+    with sync_playwright() as p, TemporaryDirectory() as temp:
+        browser = p.chromium.launch()
+        for width in (320, 390, 1440):
+            for theme in ('dark', 'light'):
+                ctx = browser.new_context(viewport={'width': width, 'height': 900},
+                                          color_scheme=theme, reduced_motion='reduce')
+                page = ctx.new_page()
+                errors = []
+                page.on('pageerror', lambda error: errors.append(str(error)))
+                page.goto(base, wait_until='load')
+                page.wait_for_function("typeof bootstrap !== 'undefined'")
+                assert page.locator('html').get_attribute('data-bs-theme') == theme
+                assert page.locator('h1').count() == 1
+                assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+                assert page.evaluate("""() => {
+                  const s=getComputedStyle(document.documentElement);
+                  return s.getPropertyValue('--brand').trim().toLowerCase()==='#ff7139' &&
+                    s.getPropertyValue('--brand-ink').trim().toLowerCase()===
+                    (document.documentElement.dataset.bsTheme==='dark'?'#ff7139':'#a43a16');
+                }""")
+                page.keyboard.press('Tab')
+                assert page.locator('.skip-link').evaluate('(el) => el === document.activeElement')
+                assert page.locator('.skip-link').evaluate("(el) => getComputedStyle(el).outlineStyle !== 'none'")
+                if width < 992:
+                    page.locator('.navbar-toggler').click()
+                    page.locator('#mainNav').wait_for(state='visible')
+                    assert page.locator('.navbar-toggler').get_attribute('aria-expanded') == 'true'
+                    page.locator('.navbar-toggler').click()
+                page.locator('[data-theme-toggle]').click()
+                other = 'light' if theme == 'dark' else 'dark'
+                assert page.locator('html').get_attribute('data-bs-theme') == other
+                assert page.locator('[data-theme-toggle]').get_attribute('aria-pressed') == str(other == 'dark').lower()
+                page.reload(wait_until='load')
+                assert page.locator('html').get_attribute('data-bs-theme') == other
+                page.screenshot(path=f'{temp}/home-{width}-{other}.png', full_page=True)
+                for route in ('/apps/', '/apps/mousecrumbs/', '/web/ifs/', '/contact/', '/apps/mousecrumbs/privacy/'):
+                    assert page.goto(base+route, wait_until='load').ok, route
+                    assert page.locator('h1').count() == 1, route
+                    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), route
+                assert not errors, errors
+                print(f'PASS {width}px {theme}: navigation, focus, theme persistence, routes, reflow, screenshot')
+                ctx.close()
+        browser.close()
+finally:
+    server.shutdown()
+print('PASS design smoke')

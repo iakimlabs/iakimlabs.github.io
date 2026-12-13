@@ -65,3 +65,5 @@ exclude:
   - Gemfile.lock
   - vendor/
   - tools/
+  - tests/
+  - .github/
