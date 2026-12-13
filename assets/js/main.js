@@ -94,14 +94,13 @@
   /* ── Studio direction carousel ────────────────────────── */
   $$('[data-studio-carousel]').forEach(function (box) {
     var slides = $$('[data-carousel-slide]', box);
-    var dots = $$('[data-carousel-to]', box);
-    var controls = $('[data-carousel-controls]', box);
-    var rotation = $('[data-carousel-rotation]', box);
     var track = $('[data-carousel-slides]', box);
-    if (slides.length < 2 || slides.length !== dots.length || !controls || !rotation || !track) return;
+    var advance = $('[data-carousel-advance]', box);
+    var rotation = $('[data-carousel-rotation]', box);
+    if (slides.length < 2 || !track || !advance || !rotation) return;
     var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
     var index = 0, timer = null, running = !reduce.matches;
-    var hovered = false, touching = false, start = null;
+    var hovered = false, focused = false, gesture = null, lastPointer = '';
     var interval = 6000;
 
     function clear() {
@@ -110,86 +109,90 @@
     }
     function schedule() {
       clear();
-      if (running && !hovered && !touching && !document.hidden) {
-        timer = window.setTimeout(function () { show(index + 1); }, interval);
-      }
-    }
-    function syncRotation() {
-      rotation.textContent = running ? 'Pause' : 'Play';
-      rotation.setAttribute('aria-label', running ? 'Pause automatic slides' : 'Start automatic slides');
-      track.setAttribute('aria-live', running ? 'off' : 'polite');
+      var rotating = running && !hovered && !focused && !gesture && !document.hidden;
+      track.setAttribute('aria-live', rotating ? 'off' : 'polite');
+      if (rotating) timer = window.setTimeout(function () { show(index + 1); }, interval);
     }
     function setRunning(value) {
       running = value;
-      syncRotation();
+      rotation.textContent = running ? 'Pause' : 'Play';
+      rotation.setAttribute('aria-label', running ? 'Pause automatic slides' : 'Start automatic slides');
       schedule();
     }
     function show(next) {
       index = (next + slides.length) % slides.length;
-      slides.forEach(function (slide, i) { slide.hidden = i !== index; });
-      dots.forEach(function (dot, i) { dot.setAttribute('aria-current', String(i === index)); });
+      slides.forEach(function (slide, i) {
+        var active = i === index;
+        slide.classList.toggle('is-active', active);
+        slide.inert = !active;
+        if (active) slide.removeAttribute('aria-hidden');
+        else slide.setAttribute('aria-hidden', 'true');
+      });
       schedule();
     }
-    function manual(next) {
-      setRunning(false);
-      show(next);
+
+    function direction(delta) {
+      return getComputedStyle(box).direction === 'rtl' ? -delta : delta;
     }
-    $('[data-carousel-prev]', box).addEventListener('click', function () { manual(index - 1); });
-    $('[data-carousel-next]', box).addEventListener('click', function () { manual(index + 1); });
-    dots.forEach(function (dot, i) {
-      dot.addEventListener('click', function () { manual(i); });
+    advance.addEventListener('pointerdown', function (event) {
+      lastPointer = event.pointerType;
+      if (event.pointerType !== 'touch' || !event.isPrimary) return;
+      gesture = { id: event.pointerId, x: event.clientX, y: event.clientY };
+      advance.setPointerCapture(event.pointerId);
+      schedule();
     });
-    /* Keep the requested button action even when focusin pauses rotation. */
-    var rotationIntent = null;
-    rotation.addEventListener('pointerdown', function () { rotationIntent = !running; });
-    rotation.addEventListener('pointercancel', function () { rotationIntent = null; });
-    rotation.addEventListener('click', function () {
-      var next = rotationIntent === null ? !running : rotationIntent;
-      rotationIntent = null;
-      setRunning(next);
+    advance.addEventListener('pointerup', function (event) {
+      if (!gesture || gesture.id !== event.pointerId) return;
+      var dx = event.clientX - gesture.x, dy = event.clientY - gesture.y;
+      gesture = null;
+      if (Math.abs(dx) >= 45 && Math.abs(dx) > Math.abs(dy) * 1.3) {
+        show(index + direction(dx < 0 ? 1 : -1));
+      } else schedule();
     });
-    box.addEventListener('focusin', function (event) {
-      if (!box.contains(event.relatedTarget)) setRunning(false);
+    function cancelGesture(event) {
+      if (gesture && gesture.id === event.pointerId) {
+        gesture = null;
+        schedule();
+      }
+    }
+    advance.addEventListener('pointercancel', cancelGesture);
+    advance.addEventListener('lostpointercapture', cancelGesture);
+    advance.addEventListener('click', function (event) {
+      // Touch is swipe-only; suppress the click synthesized after a touch.
+      if (event.detail !== 0 && (event.pointerType === 'touch' || lastPointer === 'touch')) return;
+      show(index + 1);
     });
-    box.addEventListener('mouseenter', function () { hovered = true; clear(); });
-    box.addEventListener('mouseleave', function () { hovered = false; schedule(); });
-    box.addEventListener('keydown', function (event) {
+    advance.addEventListener('keydown', function (event) {
       if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
       event.preventDefault();
-      var rtl = getComputedStyle(box).direction === 'rtl';
-      manual(index + ((event.key === 'ArrowRight') !== rtl ? 1 : -1));
-      dots[index].focus();
+      show(index + direction(event.key === 'ArrowRight' ? 1 : -1));
+    });
+    rotation.addEventListener('click', function () { setRunning(!running); });
+    box.addEventListener('pointerenter', function (event) {
+      if (event.pointerType === 'mouse') { hovered = true; schedule(); }
+    });
+    box.addEventListener('pointerleave', function (event) {
+      if (event.pointerType === 'mouse') { hovered = false; schedule(); }
+    });
+    box.addEventListener('focusin', function (event) {
+      focused = event.target !== advance || advance.matches(':focus-visible');
+      schedule();
+    });
+    box.addEventListener('focusout', function (event) {
+      if (!box.contains(event.relatedTarget)) { focused = false; schedule(); }
     });
     document.addEventListener('visibilitychange', schedule);
-    function preferenceChanged(event) { if (event.matches) setRunning(false); }
+    function preferenceChanged(event) { setRunning(!event.matches); }
     if (reduce.addEventListener) reduce.addEventListener('change', preferenceChanged);
     else if (reduce.addListener) reduce.addListener(preferenceChanged);
-    $$('[data-carousel-art]', box).forEach(function (art) {
-      art.addEventListener('touchstart', function (event) {
-        start = event.touches.length === 1 ? { x: event.touches[0].clientX, y: event.touches[0].clientY } : null;
-        touching = true;
-        clear();
-      }, { passive: true });
-      art.addEventListener('touchend', function (event) {
-        var first = start, last = event.changedTouches[0];
-        start = null;
-        touching = false;
-        if (first && last && event.touches.length === 0) {
-          var dx = last.clientX - first.x, dy = last.clientY - first.y;
-          if (Math.abs(dx) >= 45 && Math.abs(dx) > Math.abs(dy) * 1.3) {
-            var rtl = getComputedStyle(box).direction === 'rtl';
-            manual(index + ((dx < 0) !== rtl ? 1 : -1));
-            return;
-          }
-        }
-        schedule();
-      }, { passive: true });
-      art.addEventListener('touchcancel', function () { start = null; touching = false; schedule(); }, { passive: true });
-    });
+
+    box.classList.add('is-enhanced');
+    slides.forEach(function (slide) { slide.hidden = false; });
     $$('[data-carousel-count]', box).forEach(function (el) { el.hidden = false; });
-    controls.hidden = false;
-    syncRotation();
+    advance.hidden = false;
+    rotation.hidden = false;
     show(0);
+    setRunning(running);
   });
 
   /* ── Catalog filters & search ──────────────────────────── */

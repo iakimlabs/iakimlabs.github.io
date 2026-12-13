@@ -72,8 +72,9 @@ try:
                 carousel = page.locator('[data-studio-carousel]')
                 assert carousel.locator('[data-carousel-slide]').count() == 4
                 assert carousel.locator('[data-carousel-rotation]').inner_text() == 'Play'
-                assert carousel.locator('[data-carousel-count]:visible').inner_text() == '01 / 04'
-                assert carousel.locator('[data-carousel-to][aria-current="true"]').count() == 1
+                assert carousel.locator('[data-carousel-slide].is-active [data-carousel-count]').inner_text() == '01 / 04'
+                assert carousel.locator('[data-carousel-slide].is-active').count() == 1
+                assert carousel.locator('[data-carousel-controls], [data-carousel-to], [data-carousel-prev], [data-carousel-next]').count() == 0
                 for link in page.locator('main a[href]').evaluate_all('(els) => els.map(a => a.getAttribute("href"))'):
                     if link.startswith('/'):
                         assert page.request.get(base + link).ok, link
@@ -94,18 +95,17 @@ try:
                     page.locator('#mainNav').wait_for(state='visible')
                     assert page.locator('.navbar-toggler').get_attribute('aria-expanded') == 'true'
                     page.locator('.navbar-toggler').click()
-                carousel.locator('[data-carousel-next]').click()
-                assert carousel.locator('[data-carousel-count]:visible').inner_text() == '02 / 04'
-                carousel.locator('[data-carousel-to="3"]').click()
-                assert carousel.locator('[data-carousel-count]:visible').inner_text() == '04 / 04'
-                carousel.locator('[data-carousel-next]').click()
-                assert carousel.locator('[data-carousel-count]:visible').inner_text() == '01 / 04'
-                carousel.locator('[data-carousel-prev]').click()
-                assert carousel.locator('[data-carousel-count]:visible').inner_text() == '04 / 04'
-                carousel.locator('[data-carousel-to="3"]').focus()
+                advance = carousel.locator('[data-carousel-advance]')
+                for count in ('02 / 04', '03 / 04', '04 / 04', '01 / 04'):
+                    advance.click()
+                    assert carousel.locator('[data-carousel-slide].is-active [data-carousel-count]').inner_text() == count
+                    assert carousel.locator('[data-carousel-slide]:not(.is-active)[inert][aria-hidden="true"]').count() == 3
+                advance.focus()
                 page.keyboard.press('ArrowLeft')
-                assert carousel.locator('[data-carousel-count]:visible').inner_text() == '03 / 04'
-                assert carousel.locator('[data-carousel-slide]:visible a').get_attribute('href') == '/engineering/'
+                assert carousel.locator('[data-carousel-slide].is-active [data-carousel-count]').inner_text() == '04 / 04'
+                page.keyboard.press('ArrowLeft')
+                assert carousel.locator('[data-carousel-slide].is-active a').get_attribute('href') == '/engineering/'
+                assert carousel.locator('[data-carousel-slide].is-active').evaluate("(el) => getComputedStyle(el).transitionDuration") == '0s'
                 assert_reflow(page, '/', width)
                 page.locator('[data-theme-toggle]').click()
                 other = 'light' if theme == 'dark' else 'dark'

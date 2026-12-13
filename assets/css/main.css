@@ -671,20 +671,29 @@ font[style] { background: none !important; box-shadow: none !important; }
 /* Keep icon geometry stable while the optional icon font loads. */
 .bi { display: inline-block; min-width: 1em; }
 
-/* Studio carousel: fixed art proportions and accessible touch targets. */
+/* Studio carousel: stable grid, opacity cross-fade, no visible control bar. */
 .studio-carousel [hidden] { display: none !important; }
-.studio-carousel__art { touch-action: pan-y pinch-zoom; user-select: none; }
+.studio-carousel__slides { position: relative; }
+.studio-carousel.is-enhanced .studio-carousel__slides { display: grid; grid-template-columns: minmax(0, 1fr); }
+.studio-carousel.is-enhanced .studio-carousel__slide {
+  grid-area: 1 / 1; min-width: 0; opacity: 0; visibility: hidden; pointer-events: none;
+  transition: opacity 450ms ease, visibility 0s linear 450ms;
+}
+.studio-carousel.is-enhanced .studio-carousel__slide.is-active {
+  opacity: 1; visibility: visible; pointer-events: auto;
+  transition: opacity 450ms ease, visibility 0s;
+}
+.studio-carousel__art { user-select: none; }
+.studio-carousel__advance {
+  position: absolute; inset-block-start: 0; inset-inline: 0; width: 100%;
+  aspect-ratio: 480 / 420; z-index: 1; border: 0; padding: 0; background: transparent;
+  cursor: pointer; touch-action: pan-y pinch-zoom; border-radius: .5rem;
+}
+.studio-carousel__rotation:focus { position: absolute; inset-block-start: .75rem; inset-inline-start: .75rem; z-index: 2; min-height: 44px; border: 1px solid var(--line-strong); border-radius: .5rem; padding: .4rem .75rem; color: var(--bs-emphasis-color); background: var(--surface); }
 .studio-carousel__caption { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: .25rem .75rem; }
 .studio-carousel__link { color: var(--bs-emphasis-color); font-family: var(--font-display); font-weight: 600; font-size: 1.2rem; text-decoration: none; overflow-wrap: anywhere; }
 .studio-carousel__link:hover { color: var(--brand-ink); text-decoration: underline; }
 .studio-carousel__count { font-family: var(--font-mono); font-size: .8rem; color: var(--bs-secondary-color); white-space: nowrap; }
 .studio-carousel__summary { color: var(--bs-secondary-color); margin: .4rem 0 .75rem; min-height: 3em; }
-.studio-carousel__controls { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .25rem; border-top: 1px solid var(--line); padding-top: .5rem; }
-.studio-carousel__button, .studio-carousel__dot { display: inline-grid; place-items: center; min-width: 44px; min-height: 44px; border: 1px solid var(--line-strong); border-radius: .5rem; color: var(--bs-emphasis-color); background: var(--surface); padding: .3rem; }
-.studio-carousel__button:hover, .studio-carousel__dot:hover { background: var(--surface-2); }
-.studio-carousel__rotation { font-size: .8rem; padding-inline: .5rem; }
-.studio-carousel__arrows, .studio-carousel__dots { display: flex; align-items: center; gap: .15rem; }
-.studio-carousel__dot { border-color: transparent; }
-.studio-carousel__dot span { display: block; width: 12px; height: 12px; border: 2px solid var(--line-strong); border-radius: 50%; }
-.studio-carousel__dot[aria-current="true"] span { background: var(--brand-ink); border-color: var(--brand-ink); }
-@media (max-width: 575.98px) { .studio-carousel__dots { order: 3; flex-basis: 100%; justify-content: center; } .studio-carousel__summary { min-height: 4.5em; } }
+@media (max-width: 575.98px) { .studio-carousel__summary { min-height: 4.5em; } }
+@media (prefers-reduced-motion: reduce) { .studio-carousel.is-enhanced .studio-carousel__slide { transition: none; } }
