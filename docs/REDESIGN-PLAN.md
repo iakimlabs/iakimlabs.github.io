@@ -1,0 +1,18 @@
+# Studio redesign plan
+
+Baseline: 423e1a679c0a6f2f8efcc130a3e8f7b0f0cd2273
+
+| Stage | Scope | Gate | Status |
+|---|---|---|---|
+| A01 | Audit | Source and repository audit; live browser limitation recorded | Done (source audit) |
+| A02 | Web skills | Profile validation and regression CI | Passed: https://github.com/iakimlabs/iakimlabs-skills/actions/runs/49072849736 |
+| A03 | Brand identity | Proposed tokens and contrast; owner approval | Awaiting owner approval — REDESIGN-BRAND.md |
+| A04 | Information architecture | Route/data contract review, approved publication scope | Not started |
+| A05 | Design system | Responsive components, themes, contrast and interaction checks | Not started |
+| A06 | Homepage | Build and responsive smoke tests | Not started |
+| A07 | Directions and products | Approved facts/assets; route, privacy and status checks | Not started |
+| A08 | Studio, Journal, Contact | Accurate copy and functional navigation/contact | Not started |
+| A09 | Quality gate | Build, links, SEO, accessibility and browser regression, performance | Not started |
+| A10 | Publication | Owner approval, main merge, deployment verification | Not started |
+
+Stop on required failure or decision. Commit completed milestones to the feature branch. Do not expose private projects or change main without explicit release approval. No extra tasks after A10.
