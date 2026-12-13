@@ -1,12 +1,9 @@
 /* ═══════════════════════════════════════════════════════════
    iakimlabs — main stylesheet (on top of Bootstrap 5.3)
-   Colors are tokens: change them here, both themes update.
+   Color palettes are configured in _data/theme.yml; theme.css renders tokens.
    ═══════════════════════════════════════════════════════════ */
 
 :root {
-  --brand: #FF7139;            /* Studio energy */
-  --brand-2: #B6A5FF;          /* Labs accent */
-  --brand-3: #FFB28E;          /* decorative warm accent */
   --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --font-display: "Space Grotesk", var(--font-sans);
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
@@ -19,53 +16,17 @@
 }
 
 [data-bs-theme="dark"] {
-  --bs-body-bg: #101114;
-  --bs-body-color: #F2F1EC;
-  --bs-secondary-color: #A4A8B3;
-  --bs-emphasis-color: #FFFFFF;
   --bs-border-color: rgba(255, 255, 255, .09);
-  --bs-tertiary-bg: #1B1D23;
-  --surface: #1B1D23;
-  --surface-2: #252831;
-  --surface-hover: #2B2E37;
   --line: rgba(255, 255, 255, .08);
-  --line-strong: #777C89;
-  --brand-ink: #FF7139;
-  --on-brand: #101114;
-  --logo-ink: #101114;
   --shadow: 0 20px 50px -20px rgba(0, 0, 0, .6);
   --grid-line: rgba(255, 255, 255, .035);
-  --bs-link-color-rgb: 255, 113, 57;
-  --bs-link-hover-color-rgb: 255, 178, 142;
-  --focus-ring: #FFB28E;
-  --status-live: #A9E6BD;
-  --status-beta: #FFD08A;
-  --brand-2: #B6A5FF;
 }
 
 [data-bs-theme="light"] {
-  --bs-body-bg: #F2F1EC;
-  --bs-body-color: #101114;
-  --bs-secondary-color: #555B66;
-  --bs-emphasis-color: #101114;
   --bs-border-color: rgba(15, 23, 42, .1);
-  --bs-tertiary-bg: #E8E7E2;
-  --surface: #FFFFFF;
-  --surface-2: #E8E7E2;
-  --surface-hover: #FFFFFF;
   --line: rgba(15, 23, 42, .08);
-  --line-strong: #777C89;
-  --brand-ink: #A43A16;
-  --on-brand: #101114;
-  --logo-ink: #101114;
   --shadow: 0 20px 45px -25px rgba(15, 23, 42, .3);
   --grid-line: rgba(15, 23, 42, .045);
-  --bs-link-color-rgb: 164, 58, 22;
-  --bs-link-hover-color-rgb: 128, 43, 17;
-  --focus-ring: #A43A16;
-  --status-live: #215B35;
-  --status-beta: #805000;
-  --brand-2: #5943A0;
 }
 
 /* ─── Base ─────────────────────────────────────────────── */
@@ -111,8 +72,8 @@ a { text-underline-offset: .2em; }
 .btn-sm { padding: .35rem .85rem; }
 .btn-brand {
   --bs-btn-bg: var(--brand); --bs-btn-color: var(--on-brand);
-  --bs-btn-hover-bg: #FF985F; --bs-btn-hover-color: var(--on-brand);
-  --bs-btn-active-bg: #F56830; --bs-btn-active-color: var(--on-brand);
+  --bs-btn-hover-bg: var(--brand-hover); --bs-btn-hover-color: var(--on-brand);
+  --bs-btn-active-bg: var(--brand-active); --bs-btn-active-color: var(--on-brand);
   --bs-btn-border-color: transparent; --bs-btn-hover-border-color: transparent;
   box-shadow: 0 10px 30px -12px color-mix(in srgb, var(--brand) 70%, transparent);
 }
@@ -237,9 +198,9 @@ a { text-underline-offset: .2em; }
 .phone__screen {
   height: 100%; border-radius: 2rem; overflow: hidden; padding: 2.4rem 1.1rem 1.1rem;
   background:
-    radial-gradient(120% 60% at 0% 0%, color-mix(in srgb, var(--brand-2) 55%, #0b0f14), transparent 70%),
-    radial-gradient(120% 60% at 100% 100%, color-mix(in srgb, var(--brand) 45%, #0b0f14), transparent 70%),
-    #0b0f14;
+    radial-gradient(120% 60% at 0% 0%, color-mix(in srgb, var(--brand-2) 55%, var(--logo-ink)), transparent 70%),
+    radial-gradient(120% 60% at 100% 100%, color-mix(in srgb, var(--brand) 45%, var(--logo-ink)), transparent 70%),
+    var(--logo-ink);
   display: flex; flex-direction: column; color: #fff;
 }
 .phone__status { position: absolute; top: 1.05rem; left: 2rem; right: 2rem; display: flex; justify-content: space-between; font-size: .68rem; font-weight: 600; color: rgba(255,255,255,.85); }
@@ -314,7 +275,7 @@ a { text-underline-offset: .2em; }
   background: var(--surface-2); color: var(--bs-emphasis-color); transition: background .25s, color .25s;
 }
 .app-card__arrow i { margin: 0; }
-.app-card:hover .app-card__arrow { background: var(--app-accent); color: #0b0f14; }
+.app-card:hover .app-card__arrow { background: var(--app-accent); color: var(--logo-ink); }
 
 .app-card--placeholder { border-style: dashed; background: transparent; justify-content: center; }
 .app-card--placeholder:hover { color: inherit; border-color: var(--line-strong); }
@@ -610,7 +571,7 @@ font[style] { background: none !important; box-shadow: none !important; }
 .btn-sm { min-height: 36px; }
 .btn-icon { min-width: 44px; min-height: 44px; }
 .btn-ghost, .form-control, .form-select, .filter { border-color: var(--line-strong); }
-.app-page .btn-brand { --bs-btn-bg: var(--brand); --bs-btn-hover-bg: #FF985F; --bs-btn-active-bg: #F56830; }
+.app-page .btn-brand { --bs-btn-bg: var(--brand); --bs-btn-hover-bg: var(--brand-hover); --bs-btn-active-bg: var(--brand-active); }
 .app-card:hover .app-card__arrow { color: var(--on-brand); background: var(--brand); }
 .feature__icon, .app-page .feature__icon, .info-links i { color: var(--brand-ink); }
 .stat__value { color: var(--brand-ink); }

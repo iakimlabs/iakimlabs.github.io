@@ -1,12 +1,18 @@
 """Feature branch smoke tests; no deployment or artifact uploads."""
 from pathlib import Path
+import shutil
+import yaml
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 from functools import partial
 from threading import Thread
 from tempfile import TemporaryDirectory
 from playwright.sync_api import sync_playwright
 
+config = yaml.safe_load(Path('_data/theme.yml').read_text())
+palette = config['palettes'][config['active_palette']]
 root = Path('_site').resolve()
+assert palette['primary'].lower() in (root / 'assets/css/theme.css').read_text().lower()
+assert palette['primary'].lower() in (root / 'assets/img/favicon.svg').read_text().lower()
 routes = ['/', '/apps/', '/apps/mousecrumbs/', '/apps/mousecrumbs/privacy/',
           '/web/', '/web/ifs/', '/about/', '/contact/', '/privacy/', '/404.html',
           '/robots.txt', '/sitemap.xml']
@@ -24,7 +30,8 @@ Thread(target=server.serve_forever, daemon=True).start()
 base = f'http://127.0.0.1:{server.server_port}'
 try:
     with sync_playwright() as p, TemporaryDirectory() as temp:
-        browser = p.chromium.launch()
+        chrome = shutil.which('google-chrome') or shutil.which('chromium')
+        browser = p.chromium.launch(executable_path=chrome) if chrome else p.chromium.launch()
         for width in (320, 390, 1440):
             for theme in ('dark', 'light'):
                 ctx = browser.new_context(viewport={'width': width, 'height': 900},
@@ -37,12 +44,12 @@ try:
                 assert page.locator('html').get_attribute('data-bs-theme') == theme
                 assert page.locator('h1').count() == 1
                 assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
-                assert page.evaluate("""() => {
+                assert page.evaluate("""expected => {
                   const s=getComputedStyle(document.documentElement);
-                  return s.getPropertyValue('--brand').trim().toLowerCase()==='#ff7139' &&
-                    s.getPropertyValue('--brand-ink').trim().toLowerCase()===
-                    (document.documentElement.dataset.bsTheme==='dark'?'#ff7139':'#a43a16');
-                }""")
+                  return s.getPropertyValue('--brand').trim().toLowerCase() === expected[0] &&
+                    s.getPropertyValue('--brand-ink').trim().toLowerCase() === expected[1] &&
+                    s.getPropertyValue('--bs-body-bg').trim().toLowerCase() === expected[2];
+                }""", [palette['primary'].lower(), palette[theme]['accent'].lower(), palette[theme]['canvas'].lower()])
                 page.keyboard.press('Tab')
                 assert page.locator('.skip-link').evaluate('(el) => el === document.activeElement')
                 assert page.locator('.skip-link').evaluate("(el) => getComputedStyle(el).outlineStyle !== 'none'")

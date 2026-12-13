@@ -1,0 +1,34 @@
+---
+layout: null
+---
+{% assign palette = site.data.theme.palettes[site.data.theme.active_palette] %}
+:root {
+  --brand: {{ palette.primary }};
+  --brand-hover: {{ palette.hover }};
+  --brand-active: {{ palette.pressed }};
+  --brand-3: {{ palette.decorative }};
+  --on-brand: {{ palette.on_primary }};
+  --logo-ink: {{ palette.on_primary }};
+}
+{% assign modes = 'dark,light' | split: ',' %}
+{% for mode in modes %}
+{% assign colors = palette[mode] %}
+[data-bs-theme="{{ mode }}"] {
+  --bs-body-bg: {{ colors.canvas }};
+  --bs-body-color: {{ colors.text }};
+  --bs-secondary-color: {{ colors.muted }};
+  --bs-emphasis-color: {{ colors.emphasis }};
+  --bs-tertiary-bg: {{ colors.surface_2 }};
+  --surface: {{ colors.surface }};
+  --surface-2: {{ colors.surface_2 }};
+  --surface-hover: {{ colors.surface_hover }};
+  --line-strong: {{ colors.border }};
+  --brand-ink: {{ colors.accent }};
+  --bs-link-color-rgb: {{ colors.accent_rgb }};
+  --bs-link-hover-color-rgb: {{ colors.accent_hover_rgb }};
+  --focus-ring: {{ colors.focus }};
+  --status-live: {{ colors.status_live }};
+  --status-beta: {{ colors.status_beta }};
+  --brand-2: {{ colors.secondary }};
+}
+{% endfor %}

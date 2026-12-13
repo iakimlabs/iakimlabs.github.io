@@ -10,3 +10,7 @@ Approved A03 palette and A04 scope. Existing templates and route contracts retai
 - Review actual visual appearance before final approval; automated smoke is not full WCAG compliance. Broader accessibility, translations, cross-browser and performance remain A09.
 
 Status: implementation prepared; mandatory verification pending. Do not start A06 before A05 gate passes.
+
+## Configurable palettes (owner-approved A05 extension)
+
+Edit only `active_palette` in `_data/theme.yml`, then commit and build. Available: `graphite_orange` (default), `graphite_blue`, `graphite_green`, `legacy_green` (original green/violet/cyan and dark/light backgrounds; adjusted text accent and contrast roles for accessibility). Each palette defines its light/dark color roles, buttons, status, focus, link RGB, logo and browser theme color. Product accents are separate. Jekyll generates theme.css and SVG favicon from the chosen palette; existing raster logo/social images are still unchanged until A06. Theme preference is independent of studio palette. CI validates all palettes, builds each one and checks browser behavior; no screenshots uploaded. Original A05 CI passed build and JS syntax, but failed browser installation; use runner Chrome or Chromium, otherwise install Playwright Chromium. No claim of successful browser checks until CI completes.
