@@ -1,5 +1,6 @@
 """Build and smoke-test all palettes without altering the checked-in config."""
 import subprocess
+import os
 from pathlib import Path
 import yaml
 
@@ -11,7 +12,7 @@ try:
         print(f'=== Palette {name} ===', flush=True)
         config['active_palette'] = name
         path.write_text(yaml.safe_dump(config, sort_keys=False))
-        subprocess.run(['bundle', 'exec', 'jekyll', 'build'], check=True)
+        subprocess.run(['bundle', 'exec', 'jekyll', 'build'], env={**os.environ, 'JEKYLL_ENV': 'production'}, check=True)
         subprocess.run(['python', 'tests/design_smoke.py'], check=True)
 finally:
     path.write_text(original)

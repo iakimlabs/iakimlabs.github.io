@@ -1,5 +1,6 @@
 ---
 layout: null
+sitemap: false
 ---
 {% assign palette = site.data.theme.palettes[site.data.theme.active_palette] %}
 :root {

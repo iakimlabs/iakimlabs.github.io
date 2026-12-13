@@ -12,7 +12,7 @@ Baseline: 423e1a679c0a6f2f8efcc130a3e8f7b0f0cd2273
 | A06 | Homepage | Build and responsive smoke tests | Passed: https://github.com/iakimlabs/iakimlabs.github.io/actions/runs/49078059525 |
 | A07 | Directions and products | Approved facts/assets; route, privacy and status checks | Passed: https://github.com/iakimlabs/iakimlabs.github.io/actions/runs/49078556426 |
 | A08 | Studio, Journal, Contact | Accurate copy and functional navigation/contact | Passed: https://github.com/iakimlabs/iakimlabs.github.io/actions/runs/49078869296 |
-| A09 | Quality gate | Build, links, SEO, accessibility and browser regression, performance | Not started |
+| A09 | Quality gate | Build, links, SEO, accessibility and browser regression, performance | Implemented; CI pending |
 | A10 | Publication | Owner approval, main merge, deployment verification | Not started |
 
 Stop on required failure or decision. Commit completed milestones to the feature branch. Do not expose private projects or change main without explicit release approval. No extra tasks after A10.

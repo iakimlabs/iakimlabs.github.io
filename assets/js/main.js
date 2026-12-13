@@ -163,5 +163,6 @@
       ready.hidden = false;
       location.href = uri;
     });
+    $('[data-mail-submit]', form).disabled = false;
   }
 })();

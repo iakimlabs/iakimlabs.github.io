@@ -18,6 +18,7 @@
 {% assign brand_root = '/assets/img/brand/' | append: site.data.theme.active_palette %}
 {% assign brand_logo = brand_root | append: '/logo-512.png' %}
 {% assign brand_og = brand_root | append: '/og.png' %}
+{% if page.sitemap == false %}<meta name="robots" content="noindex, follow">{% endif %}
 {% capture seo_markup %}{% seo %}{% endcapture %}
 {% assign seo_markup = seo_markup | replace: '/assets/img/logo-512.png', brand_logo | replace: '/assets/img/og.png', brand_og %}
 {{ seo_markup }}

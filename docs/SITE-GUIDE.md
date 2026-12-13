@@ -135,3 +135,8 @@ bundle exec jekyll serve
 - [ ] В Play Console указан адрес политики: `https://iakimlabs.com/apps/<slug>/privacy/`
 - [ ] После релиза: `status: live`
 - [ ] Тексты в `_data/studio.yml` (о студии, услуги) актуальны
+
+
+## Studio redesign / A09
+
+Current architecture and publication scope: [REDESIGN-ARCHITECTURE.md](REDESIGN-ARCHITECTURE.md), [REDESIGN-PRODUCTS.md](REDESIGN-PRODUCTS.md). The complete catalog is `/products/`; `/apps/`, `/games/`, `/engineering/`, `/labs/` are direction pages. The active palette is selected in `_data/theme.yml`; generated theme CSS and per-palette brand files supply the colors. Pre-release records use the studio-product layout without invented store links or privacy policies. Journal: [JOURNAL-GUIDE.md](JOURNAL-GUIDE.md). Only explicit owner approval permits main deployment. See [REDESIGN-QUALITY.md](REDESIGN-QUALITY.md) for gate checks.

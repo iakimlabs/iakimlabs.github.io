@@ -662,3 +662,8 @@ font[style] { background: none !important; box-shadow: none !important; }
 .contact-cards { min-width: 0; }
 .contact-card > span:last-child { min-width: 0; overflow-wrap: anywhere; }
 @media (max-width: 767.98px) { .studio-story-grid { grid-template-columns: minmax(0,1fr); } }
+
+/* Final accessibility review: use tested solid badge backgrounds and visible input borders. */
+.status--closed-testing, .status--testflight, .status--in-development, .status--web { background: var(--surface-2); }
+.search input { border-color: var(--line-strong); }
+.prose a { text-decoration: underline; text-underline-offset: .15em; }

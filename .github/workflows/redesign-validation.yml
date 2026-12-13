@@ -9,7 +9,7 @@ permissions:
 jobs:
   build-and-browser:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
         with:
@@ -34,4 +34,12 @@ jobs:
           else
             python -m playwright install chromium
           fi
+      - run: python tests/site_quality.py
+      - name: Install isolated audit tools
+        run: npm install --prefix "$RUNNER_TEMP/studio-audit" --ignore-scripts --no-audit --no-fund --no-save axe-core@4.10.3 lighthouse@12.8.2
+      - name: Accessibility and lab performance
+        env:
+          AXE_PATH: ${{ runner.temp }}/studio-audit/node_modules/axe-core/axe.min.js
+          LIGHTHOUSE_PATH: ${{ runner.temp }}/studio-audit/node_modules/.bin/lighthouse
+        run: python tests/quality_browser.py
       - run: python tests/test_palette_builds.py

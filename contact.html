@@ -16,7 +16,7 @@ nav_section: contact
         <div class="col-sm-6"><label class="form-label" for="cf-topic">Topic</label><select class="form-select" id="cf-topic" name="topic"><option>General enquiry</option><option>Become a tester</option><option>App support</option><option>Engineering / collaboration</option><option>Press / media</option><option>Other</option></select></div>
         <div class="col-12"><label class="form-label" for="cf-subject">Subject</label><input class="form-control" id="cf-subject" name="subject" maxlength="180" placeholder="What would you like to discuss?"></div>
         <div class="col-12"><label class="form-label" for="cf-msg">Message</label><textarea class="form-control" id="cf-msg" name="message" rows="6" maxlength="3000" required placeholder="Tell us about your question or idea."></textarea></div>
-        <div class="col-12"><button class="btn btn-brand btn-lg" type="submit">Open in email app <i class="bi bi-arrow-up-right" aria-hidden="true"></i></button></div>
+        <div class="col-12"><button class="btn btn-brand btn-lg" type="submit" data-mail-submit disabled>Open in email app <i class="bi bi-arrow-up-right" aria-hidden="true"></i></button></div>
       </div>
       <div class="mt-3" data-mail-ready hidden><p role="status" class="text-body-secondary">Your email app should open. If it does not, use the link below.</p><a data-mail-draft class="link-arrow" href="mailto:{{ site.email }}">Open your prepared draft</a></div>
       <noscript><p class="mt-3">JavaScript is needed to prepare a draft. You can email us directly at <a href="mailto:{{ site.email }}">{{ site.email }}</a>.</p></noscript>

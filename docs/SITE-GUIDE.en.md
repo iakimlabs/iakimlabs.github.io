@@ -147,3 +147,8 @@ Colors, fonts and radii are CSS variables at the top of `assets/css/main.css`; e
 - [ ] Icon (512×512) and screenshots are in `assets/apps/<slug>/`
 - [ ] The privacy URL is set in Play Console: `https://iakimlabs.com/apps/<slug>/privacy/`
 - [ ] After release: `status: live`
+
+
+## Studio redesign / A09
+
+Current architecture and publication scope: [REDESIGN-ARCHITECTURE.md](REDESIGN-ARCHITECTURE.md), [REDESIGN-PRODUCTS.md](REDESIGN-PRODUCTS.md). The complete catalog is `/products/`; `/apps/`, `/games/`, `/engineering/`, `/labs/` are direction pages. The active palette is selected in `_data/theme.yml`; generated theme CSS and per-palette brand files supply the colors. Pre-release records use the studio-product layout without invented store links or privacy policies. Journal: [JOURNAL-GUIDE.md](JOURNAL-GUIDE.md). Only explicit owner approval permits main deployment. See [REDESIGN-QUALITY.md](REDESIGN-QUALITY.md) for gate checks.
